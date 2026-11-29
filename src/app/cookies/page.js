@@ -1,0 +1,141 @@
+import CookieSettingsLink from '../../components/CookieSettingsLink'
+
+export const metadata = {
+  title: 'Cookies',
+  description:
+    'The cookies dolphinsintuition.com sets, what each one does, and how to accept or reject analytics.',
+  alternates: { canonical: 'https://dolphinsintuition.com/cookies/' },
+}
+
+const rows = [
+  {
+    name: 'di_consent_v1',
+    type: 'Local storage (not a cookie)',
+    purpose: 'Remembers your analytics choice so the banner does not reappear.',
+    duration: '12 months or until you clear site data',
+    consent: 'Essential',
+  },
+  {
+    name: '_ga',
+    type: 'First-party cookie',
+    purpose: 'Google Analytics: distinguishes one browser from another. Set only after you accept analytics.',
+    duration: '2 years',
+    consent: 'Analytics',
+  },
+  {
+    name: '_ga_MNB4PKHG79',
+    type: 'First-party cookie',
+    purpose: 'Google Analytics: keeps session state for this property. Set only after you accept analytics.',
+    duration: '2 years',
+    consent: 'Analytics',
+  },
+  {
+    name: '_gcl_au',
+    type: 'First-party cookie',
+    purpose:
+      'Google Ads/Google signals attribution. Normally suppressed, because we keep ad storage denied even when analytics is accepted.',
+    duration: '90 days',
+    consent: 'Advertising (off by default)',
+  },
+]
+
+export default function CookiesPage() {
+  return (
+    <main className="bg-ocean-black text-white">
+      <div className="legal max-w-3xl mx-auto px-6 py-24">
+        <p className="text-teal-bio text-sm font-medium tracking-[0.2em] uppercase mb-4">
+          Cookies
+        </p>
+        <h1 className="font-display text-4xl md:text-5xl font-bold leading-tight mb-6">
+          Cookies and analytics
+        </h1>
+        <p className="text-white/50 leading-relaxed mb-10">
+          This site sets nothing on your device until you choose. The one exception is the
+          record of that choice itself, which is stored locally in your browser.
+        </p>
+
+        <div className="mb-10">
+          <CookieSettingsLink className="inline-block px-6 py-2.5 rounded-full border border-teal-bio/50 text-teal-bio font-display text-sm tracking-wide hover:bg-teal-bio/10 transition-colors" />
+          <p className="text-white/35 text-xs mt-3">
+            Reopens the banner so you can accept, reject, or change your mind.
+          </p>
+        </div>
+
+        <h2 className="font-display text-xl font-semibold text-white mb-4">What can be set</h2>
+        <div className="overflow-x-auto mb-12">
+          <table className="w-full text-left text-sm border-collapse">
+            <thead>
+              <tr className="text-white/40 uppercase text-[11px] tracking-widest">
+                <th className="py-3 pr-4 font-medium">Name</th>
+                <th className="py-3 pr-4 font-medium">Type</th>
+                <th className="py-3 pr-4 font-medium">Purpose</th>
+                <th className="py-3 pr-4 font-medium">Lasts</th>
+                <th className="py-3 font-medium">Needs consent</th>
+              </tr>
+            </thead>
+            <tbody className="text-white/55 align-top">
+              {rows.map((row) => (
+                <tr key={row.name} className="border-t border-white/10">
+                  <td className="py-4 pr-4 font-mono text-[12px] text-white/75 whitespace-nowrap">
+                    {row.name}
+                  </td>
+                  <td className="py-4 pr-4">{row.type}</td>
+                  <td className="py-4 pr-4 leading-relaxed">{row.purpose}</td>
+                  <td className="py-4 pr-4 whitespace-nowrap">{row.duration}</td>
+                  <td className="py-4">{row.consent}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <section className="mb-10 space-y-4 text-white/55 leading-relaxed text-[15px]">
+          <h2 className="font-display text-xl font-semibold text-white mb-4">
+            What happens when you reject
+          </h2>
+          <p>
+            Google Analytics loads in cookieless mode. No cookies are written and no
+            identifier is kept, but a page-view ping still reaches Google with a coarse,
+            non-persistent signal. We keep it that way so aggregate traffic numbers remain
+            roughly comparable; it is not used to follow you across sites.
+          </p>
+          <p>
+            Withdrawing consent also deletes any Google Analytics cookies this site has
+            already set in your browser.
+          </p>
+        </section>
+
+        <section className="mb-10 space-y-4 text-white/55 leading-relaxed text-[15px]">
+          <h2 className="font-display text-xl font-semibold text-white mb-4">
+            Third-party cookies
+          </h2>
+          <p>
+            When you submit the newsletter form you leave this site for Kit
+            (app.kit.com), which sets its own cookies there to run the confirmation step.
+            Those are covered by Kit&apos;s policy, not this one. Nothing on
+            dolphinsintuition.com sets advertising or social-media cookies.
+          </p>
+        </section>
+
+        <section className="mb-10 space-y-4 text-white/55 leading-relaxed text-[15px]">
+          <h2 className="font-display text-xl font-semibold text-white mb-4">
+            Browser controls
+          </h2>
+          <p>
+            Every browser lets you block or delete cookies, and most offer a
+            private/incognito mode that discards them when you close the window. Blocking
+            the analytics cookies does not affect any part of the site.
+          </p>
+        </section>
+
+        <p className="text-white/35 text-sm leading-relaxed">
+          See also the{' '}
+          <a className="link" href="/privacy/">
+            privacy policy
+          </a>
+          . Last updated 29 November 2026.
+        </p>
+      </div>
+    </main>
+  )
+}

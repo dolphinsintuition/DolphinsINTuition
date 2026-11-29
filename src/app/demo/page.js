@@ -1,5 +1,6 @@
 'use client'
 import { useState, useRef } from 'react'
+import { trackEvent } from '../../lib/consent'
 
 export default function Demo() {
   const [file, setFile]         = useState(null)
@@ -30,9 +31,14 @@ export default function Demo() {
       const data = await response.json()
       setResult(data)
       setStatus('done')
+      trackEvent('demo_analysis_completed', { model: 'whisper-large-v3' })
     } catch (e) {
       setErrorMsg(e.message)
       setStatus('error')
+      trackEvent('demo_analysis_failed', {
+        model: 'whisper-large-v3',
+        reason: String(e.message || 'unknown').slice(0, 100),
+      })
     }
   }
 
@@ -42,7 +48,7 @@ export default function Demo() {
     <div className="max-w-2xl mx-auto px-6 py-20">
       <p className="text-teal-bio text-sm tracking-widest uppercase mb-4">Demo</p>
       <h1 className="font-display text-4xl md:text-5xl font-bold text-white mb-4">
-        Upload a recording.
+        Upload a dolphin recording.
       </h1>
       <p className="text-white/50 mb-3 leading-relaxed">
         Submit a WAV or MP3 of dolphin vocalizations. Whisper transcribes the acoustic

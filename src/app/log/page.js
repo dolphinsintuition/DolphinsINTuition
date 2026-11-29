@@ -76,7 +76,7 @@ export default function LogPage() {
       {/* Header */}
       <p className="text-teal-bio text-sm tracking-widest uppercase mb-4">Research Log</p>
       <h1 className="font-display text-4xl md:text-5xl font-bold text-white mb-4">
-        The raw work.
+        The dolphin research log — the raw work.
       </h1>
       <p className="text-white/50 text-lg leading-relaxed mb-16">
         What we tried, what we found, what it means. Written for people following

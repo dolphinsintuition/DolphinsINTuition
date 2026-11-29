@@ -1,7 +1,9 @@
 import './globals.css'
 import Nav from '../components/Nav'
 import Footer from '../components/Footer'
+import ConsentBanner from '../components/ConsentBanner'
 import Script from 'next/script'
+import { CONSENT_STORAGE_KEY } from '../lib/consent'
 
 // ─── SEO Metadata ─────────────────────────────────────────────────────────────
 export const metadata = {
@@ -58,9 +60,9 @@ export const metadata = {
     description: 'AI-powered cetacean communication research.',
     images: ['/og-image.png'],
   },
-  alternates: {
-    canonical: 'https://dolphinsintuition.com',
-  },
+  // No site-wide canonical: it applied every page's canonical to the homepage,
+  // which told Google that /about, /blog and every post were duplicates of "/".
+  // The www and legacy-host redirects now enforce a single host.
 }
 
 // ─── GA4 Measurement ID ────────────────────────────────────────────────────────
@@ -140,6 +142,37 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
+        {/* ── Consent Mode v2 defaults ──
+            Must run before gtag.js. Analytics starts denied unless this visitor
+            has already accepted; ad storage is always denied. */}
+        <script
+          id="consent-defaults"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              (function () {
+                var granted = false;
+                try {
+                  var stored = JSON.parse(window.localStorage.getItem('${CONSENT_STORAGE_KEY}') || 'null');
+                  granted = !!(stored && stored.analytics === true);
+                } catch (e) {}
+                gtag('consent', 'default', {
+                  ad_storage: 'denied',
+                  ad_user_data: 'denied',
+                  ad_personalization: 'denied',
+                  analytics_storage: granted ? 'granted' : 'denied',
+                  functionality_storage: 'granted',
+                  security_storage: 'granted',
+                  wait_for_update: 500
+                });
+                window.__diConsentGranted = granted;
+              })();
+              gtag('js', new Date());
+            `,
+          }}
+        />
+
         {/* ── Google Analytics 4 ── */}
         {GA_ID && (
           <>
@@ -149,12 +182,9 @@ export default function RootLayout({ children }) {
             />
             <Script id="ga4-init" strategy="afterInteractive">
               {`
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
                 gtag('config', '${GA_ID}', {
-                  page_path: window.location.pathname,
-                  cookie_flags: 'SameSite=None;Secure',
+                  allow_google_signals: false,
+                  allow_ad_personalization_signals: false,
                 });
               `}
             </Script>
@@ -172,16 +202,21 @@ export default function RootLayout({ children }) {
           />
         )}
 
-        {/* ── JSON-LD Structured Data ── */}
-        <Script id="json-ld-org" type="application/ld+json">
-          {JSON.stringify(jsonLdOrganization)}
-        </Script>
-        <Script id="json-ld-research" type="application/ld+json">
-          {JSON.stringify(jsonLdResearchProject)}
-        </Script>
-        <Script id="json-ld-breadcrumb" type="application/ld+json">
-          {JSON.stringify(jsonLdBreadcrumb)}
-        </Script>
+        {/* ── JSON-LD Structured Data ──
+            Plain <script> so it is present in the server-rendered HTML.
+            next/script injects after hydration, which crawlers may never see. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdOrganization) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdResearchProject) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumb) }}
+        />
 
         {/* ── Preconnect for performance ── */}
         <link rel="preconnect" href="https://www.googletagmanager.com" />
@@ -197,6 +232,7 @@ export default function RootLayout({ children }) {
         <Nav />
         <main className="flex-1">{children}</main>
         <Footer />
+        <ConsentBanner />
       </body>
     </html>
   )

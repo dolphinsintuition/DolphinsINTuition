@@ -3,7 +3,7 @@ import Link from 'next/link';
 import NewsletterForm from '@/components/NewsletterForm';
 
 export const metadata = {
-  title: 'Blog | Dolphins Intuition',
+  title: 'Blog',
   description: 'Research insights and stories from the dolphin communication frontier.',
 };
 
@@ -14,7 +14,7 @@ export default function BlogPage() {
     <main className="min-h-screen bg-gradient-to-br from-blue-50 to-cyan-50">
       <div className="max-w-4xl mx-auto px-6 py-16">
         <div className="mb-12">
-          <h1 className="text-5xl font-bold text-gray-900 mb-4">Research & Insights</h1>
+          <h1 className="text-5xl font-bold text-gray-900 mb-4">Dolphin communication research &amp; insights</h1>
           <p className="text-xl text-gray-600">
             Stories and findings from the frontier of dolphin cognition and interspecies communication.
           </p>

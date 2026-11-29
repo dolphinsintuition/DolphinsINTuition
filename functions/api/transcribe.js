@@ -47,6 +47,12 @@ async function readCapped(request) {
 }
 
 export async function onRequestPost({ request, env }) {
+  // The rate limit lives on the dolphinsintuition.com zone, so it is not expected to cover *.pages.dev:
+  // refuse to spend the HuggingFace quota there. (A trailing dot is the same host.)
+  if (new URL(request.url).hostname.replace(/\.$/, '').endsWith('.pages.dev')) {
+    return reply(403, { error: 'Transcription is only available on dolphinsintuition.com.' })
+  }
+
   if (!env.HF_TOKEN) {
     console.error('transcribe: HF_TOKEN is not set')
     return reply(503, { error: 'Transcription is not available right now.' })

@@ -34,28 +34,28 @@ export default function ContactPage() {
               title: 'Field recordings',
               body: 'Do you have dolphin audio from field work — hydrophone recordings, drone audio, anything? We are actively looking for new data to run through the analysis pipeline. All contributions are credited and results shared back with you.',
               action: 'Send recordings',
-              href: 'mailto:dolphins@chrisransford.com?subject=Field%20Recordings%20Contribution',
+              href: 'mailto:info@dolphinsintuition.com?subject=Field%20Recordings%20Contribution',
             },
             {
               icon: '◎',
               title: 'Research collaboration',
               body: 'Are you a researcher working on cetacean communication, acoustic AI, or related fields? We are interested in sharing tools, datasets, and findings with anyone doing serious work in this space.',
               action: 'Discuss collaboration',
-              href: 'mailto:dolphins@chrisransford.com?subject=Research%20Collaboration',
+              href: 'mailto:info@dolphinsintuition.com?subject=Research%20Collaboration',
             },
             {
               icon: '◈',
               title: 'Demo feedback',
               body: 'Did the demo produce something surprising — a useful result, a clear error, an unexpected output? Specific feedback about model behaviour is genuinely helpful for improving the pipeline.',
               action: 'Send feedback',
-              href: 'mailto:dolphins@chrisransford.com?subject=Demo%20Feedback',
+              href: 'mailto:info@dolphinsintuition.com?subject=Demo%20Feedback',
             },
             {
               icon: '◇',
               title: 'General enquiries',
               body: 'Anything else — press, partnerships, questions about the project, or just to say something interesting about dolphins.',
               action: 'Get in touch',
-              href: 'mailto:dolphins@chrisransford.com?subject=Dolphins%20Intuition%20Enquiry',
+              href: 'mailto:info@dolphinsintuition.com?subject=Dolphins%20Intuition%20Enquiry',
             },
           ].map((item) => (
             <div key={item.title} className="glow-border rounded-2xl p-8 bg-ocean-deep flex flex-col md:flex-row md:items-center gap-6">

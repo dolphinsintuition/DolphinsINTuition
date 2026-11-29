@@ -66,7 +66,9 @@ export const metadata = {
 }
 
 // ─── GA4 Measurement ID ────────────────────────────────────────────────────────
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-MNB4PKHG79'
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID === 'off'
+  ? ''
+  : (process.env.NEXT_PUBLIC_GA_ID || 'G-MNB4PKHG79')
 
 // ─── Umami Analytics (Privacy-Friendly) ────────────────────────────────────────
 const UMAMI_WEBSITE_ID = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID || ''

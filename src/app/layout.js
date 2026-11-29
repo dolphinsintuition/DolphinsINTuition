@@ -202,16 +202,21 @@ export default function RootLayout({ children }) {
           />
         )}
 
-        {/* ── JSON-LD Structured Data ── */}
-        <Script id="json-ld-org" type="application/ld+json">
-          {JSON.stringify(jsonLdOrganization)}
-        </Script>
-        <Script id="json-ld-research" type="application/ld+json">
-          {JSON.stringify(jsonLdResearchProject)}
-        </Script>
-        <Script id="json-ld-breadcrumb" type="application/ld+json">
-          {JSON.stringify(jsonLdBreadcrumb)}
-        </Script>
+        {/* ── JSON-LD Structured Data ──
+            Plain <script> so it is present in the server-rendered HTML.
+            next/script injects after hydration, which crawlers may never see. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdOrganization) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdResearchProject) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumb) }}
+        />
 
         {/* ── Preconnect for performance ── */}
         <link rel="preconnect" href="https://www.googletagmanager.com" />

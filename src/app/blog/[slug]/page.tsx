@@ -43,6 +43,29 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-blue-50 to-cyan-50">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'BlogPosting',
+            headline: post.metadata.title,
+            description: post.metadata.excerpt,
+            datePublished: post.metadata.date,
+            author: {
+              '@type': 'Organization',
+              name: post.metadata.author || 'Dolphins Intuition',
+            },
+            publisher: {
+              '@type': 'Organization',
+              name: 'Dolphins Intuition',
+              url: 'https://dolphinsintuition.com',
+            },
+            mainEntityOfPage: `https://dolphinsintuition.com/blog/${post.slug}/`,
+            keywords: (post.metadata.tags || []).join(', '),
+          }),
+        }}
+      />
       <div className="max-w-4xl mx-auto px-6 py-16">
         {/* Back link */}
         <Link href="/blog" className="text-blue-600 hover:text-blue-800 mb-8 inline-block">

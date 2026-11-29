@@ -48,7 +48,7 @@ export default function Demo() {
     <div className="max-w-2xl mx-auto px-6 py-20">
       <p className="text-teal-bio text-sm tracking-widest uppercase mb-4">Demo</p>
       <h1 className="font-display text-4xl md:text-5xl font-bold text-white mb-4">
-        Upload a recording.
+        Upload a dolphin recording.
       </h1>
       <p className="text-white/50 mb-3 leading-relaxed">
         Submit a WAV or MP3 of dolphin vocalizations. Whisper transcribes the acoustic

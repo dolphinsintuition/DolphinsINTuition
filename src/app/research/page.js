@@ -10,7 +10,7 @@ export default function Research() {
       {/* Header */}
       <p className="text-teal-bio text-sm tracking-widest uppercase mb-4">Research Hub</p>
       <h1 className="font-display text-4xl md:text-5xl font-bold text-white mb-6">
-        What the science actually says.
+        What the science actually says about dolphin communication.
       </h1>
       <p className="text-white/50 text-lg leading-relaxed mb-4 max-w-2xl">
         Dolphins Intuition tracks the frontier of cetacean communication research — AI models, acoustic analysis, cognition studies, and the scientists doing the real work. Updated continuously.

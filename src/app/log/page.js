@@ -23,18 +23,21 @@ This is the first time we have run any dolphin audio through our own infrastruct
         { file: 'soundbible-dolphins-clicks.mp3',     species: 'Bottlenose dolphin', source: 'SoundBible', size: '69 KB',  type: 'Click burst' },
         { file: 'zenodo-dolphin-pops-A.wav',          species: 'Allied male bottlenose', source: 'Zenodo 4943486', size: '965 KB', type: 'Burst-pulse coordination call' },
         { file: 'zenodo-dolphin-pops-B.wav',          species: 'Allied male bottlenose', source: 'Zenodo 4943486', size: '1.4 MB', type: 'Burst-pulse coordination call' },
-        { file: 'zenodo-lowfreq-above__48khz.wav',    species: 'Bottlenose dolphin', source: 'Zenodo 5138356', size: '419 KB', type: 'Echolocation clicks >48kHz' },
-        { file: 'zenodo-lowfreq-above_24khz.wav',     species: 'Bottlenose dolphin', source: 'Zenodo 5138356', size: '1.1 MB', type: 'Broadband clicks >24kHz' },
+        { file: 'zenodo-lowfreq-above__48khz.wav',    species: 'Bottlenose dolphin', source: 'Zenodo 5138356', size: '419 KB', type: 'Low-frequency channel only; no measurable energy above 8 kHz' },
+        { file: 'zenodo-lowfreq-above_24khz.wav',     species: 'Bottlenose dolphin', source: 'Zenodo 5138356', size: '1.1 MB', type: 'Two-channel recording: loud low-frequency channel plus a high-frequency channel ~66 dB down (lost on mono downmix)' },
         { file: 'zenodo-heavisides-dolphin.wav',      species: "Heaviside's dolphin", source: 'Zenodo 4967891', size: '5.9 MB', type: 'Relaxed acoustic behaviour' },
       ],
+
+      correction: `Correction 2026-11-29: the two lowfreq-above files were mis-described; see the measured descriptions above.
+They are the two Zenodo 5138356 files: zenodo-lowfreq-above__48khz.wav (419 KB) and zenodo-lowfreq-above_24khz.wav (1.1 MB). Their Whisper outputs below are historical model output, not evidence about what the files contain.`,
 
       results: [
         { file: 'Dolphins underwater', output: '"you"' },
         { file: 'Dolphin clicks',      output: '"Mwah!"' },
         { file: 'Allied male pops A',  output: '"Thank you."' },
         { file: 'Allied male pops B',  output: '"All right."' },
-        { file: 'Clicks >48kHz',       output: '"you"' },
-        { file: 'Broadband clicks',    output: '"Thank you."' },
+        { file: 'zenodo-lowfreq-above__48khz.wav', output: '"you"' },
+        { file: 'zenodo-lowfreq-above_24khz.wav',  output: '"Thank you."' },
         { file: "Heaviside's dolphin", output: '"you"' },
       ],
 
@@ -130,6 +133,7 @@ export default function LogPage() {
               </tbody>
             </table>
           </div>
+          <p className="text-white/50 text-xs mt-3 whitespace-pre-line">{entry.content.correction}</p>
         </section>
 
         {/* Results */}

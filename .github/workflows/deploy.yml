@@ -4,6 +4,14 @@ on:
   push:
     branches: [main]
 
+# One workflow deploy at a time. Without this, merges close together deploy in parallel and an
+# older commit can publish after a newer one (seen 2026-11-29, CK-11748). A running deploy is never
+# cancelled. GitHub keeps only the newest waiting run, so skipped in-between commits are expected.
+# This does not control the separate build that Cloudflare's GitHub app runs for the same push.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest

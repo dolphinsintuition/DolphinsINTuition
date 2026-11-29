@@ -26,8 +26,8 @@ export default function PrivacyPage() {
           <p>
             Dolphins Intuition (the project behind dolphinsintuition.com) is the controller
             for the data described here. Write to{' '}
-            <a className="link" href="mailto:dolphins@chrisransford.com">
-              dolphins@chrisransford.com
+            <a className="link" href="mailto:info@dolphinsintuition.com">
+              info@dolphinsintuition.com
             </a>{' '}
             for any privacy question or request.
           </p>
@@ -133,8 +133,8 @@ export default function PrivacyPage() {
           <p>
             You can ask for a copy of your data, have it corrected or deleted, restrict or
             object to processing, or withdraw consent. Email{' '}
-            <a className="link" href="mailto:dolphins@chrisransford.com">
-              dolphins@chrisransford.com
+            <a className="link" href="mailto:info@dolphinsintuition.com">
+              info@dolphinsintuition.com
             </a>{' '}
             and we will respond within 30 days. If you are in the UK you can complain to the
             Information Commissioner&apos;s Office (ico.org.uk); in the EU, to your local

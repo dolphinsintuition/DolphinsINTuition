@@ -1,5 +1,6 @@
 import { getBlogPost, getAllBlogPosts } from '@/lib/blog';
 import BlogPostRenderer from '@/components/BlogPostRenderer';
+import NewsletterForm from '@/components/NewsletterForm';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
@@ -96,6 +97,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </Link>
           </div>
         )}
+
+        {/* Newsletter signup */}
+        <div className="mt-16 pt-12 border-t border-gray-200">
+          <NewsletterForm />
+        </div>
       </div>
     </main>
   );

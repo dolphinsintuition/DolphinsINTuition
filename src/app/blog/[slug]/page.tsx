@@ -23,12 +23,12 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
 
   if (!post) {
     return {
-      title: 'Post Not Found | Dolphins Intuition',
+      title: 'Post Not Found',
     };
   }
 
   return {
-    title: `${post.metadata.title} | Dolphins Intuition`,
+    title: post.metadata.title,
     description: post.metadata.excerpt,
   };
 }

@@ -1,0 +1,171 @@
+import CookieSettingsLink from '../../components/CookieSettingsLink'
+
+export const metadata = {
+  title: 'Privacy',
+  description:
+    'What Dolphins Intuition collects, why, and the choices you have — analytics, newsletter and demo audio.',
+  alternates: { canonical: 'https://dolphinsintuition.com/privacy/' },
+}
+
+export default function PrivacyPage() {
+  return (
+    <main className="bg-ocean-black text-white">
+      <div className="legal max-w-3xl mx-auto px-6 py-24">
+        <p className="text-teal-bio text-sm font-medium tracking-[0.2em] uppercase mb-4">
+          Privacy
+        </p>
+        <h1 className="font-display text-4xl md:text-5xl font-bold leading-tight mb-6">
+          Privacy policy
+        </h1>
+        <p className="text-white/50 leading-relaxed mb-10">
+          This page explains what this website collects, why, and how to change your mind.
+          It is written to be read, not to hide behind. Last updated 29 November 2026.
+        </p>
+
+        <Section title="Who is responsible">
+          <p>
+            Dolphins Intuition (the project behind dolphinsintuition.com) is the controller
+            for the data described here. Write to{' '}
+            <a className="link" href="mailto:dolphins@chrisransford.com">
+              dolphins@chrisransford.com
+            </a>{' '}
+            for any privacy question or request.
+          </p>
+        </Section>
+
+        <Section title="What we collect">
+          <h3 className="subhead">Analytics — only with your consent</h3>
+          <p>
+            If you accept analytics, Google Analytics 4 records page views and basic
+            interaction data: the page you visited, the address of the page that referred
+            you, an approximate location derived from your IP address, and general device
+            and browser information. Google Analytics uses the cookies listed on the{' '}
+            <a className="link" href="/cookies/">
+              cookie page
+            </a>
+            . We use this to see which parts of the site are read. We do not use it for
+            advertising, and we do not build individual profiles.
+          </p>
+          <p>
+            If you reject analytics, the tag still loads in cookieless mode: Google
+            Analytics receives a page-view ping with no cookies and no persistent
+            identifier. Nothing is stored on your device. You can withdraw a previous
+            acceptance at any time — use{' '}
+            <CookieSettingsLink className="link" /> in the footer, or clear the site data
+            in your browser.
+          </p>
+
+          <h3 className="subhead">The newsletter — what you type</h3>
+          <p>
+            The signup form posts your email address directly to Kit (ConvertKit), our
+            email provider. Kit runs the confirmation step and stores the subscription.
+            We receive your email address and, if you confirm, the fact that you
+            subscribed. We use it only to send the newsletter; every issue has an
+            unsubscribe link. We do not sell or rent the list.
+          </p>
+
+          <h3 className="subhead">The demo — audio you upload</h3>
+          <p>
+            When you upload an audio file to the demo, the file is sent to Hugging Face&apos;s
+            inference API to be transcribed by an open speech model. The file is used for
+            that request and is not stored by us. Do not upload recordings you do not have
+            the right to share, or anything private that happens to contain speech.
+          </p>
+
+          <h3 className="subhead">Server logs</h3>
+          <p>
+            The site is hosted on Cloudflare Pages. Like any host, Cloudflare processes
+            standard request data (IP address, user agent, requested URL, timestamps) to
+            serve the site and defend it against abuse. We do not combine those logs with
+            analytics data.
+          </p>
+
+          <h3 className="subhead">Contact by email</h3>
+          <p>
+            The contact page uses email links, not a form. If you write to us, we keep the
+            message so we can reply and follow up.
+          </p>
+        </Section>
+
+        <Section title="Why we are allowed to process it">
+          <ul className="list">
+            <li>
+              <strong className="text-white/80">Consent</strong> — analytics cookies and the
+              newsletter. You can withdraw consent at any time.
+            </li>
+            <li>
+              <strong className="text-white/80">Your request</strong> — the demo transcription
+              runs because you asked for it by uploading a file.
+            </li>
+            <li>
+              <strong className="text-white/80">Legitimate interests</strong> — keeping the
+              site online and secure (host logs), and answering email you send us.
+            </li>
+          </ul>
+        </Section>
+
+        <Section title="Who else is involved">
+          <p>
+            We use a small number of processors: Google (Analytics), Kit/ConvertKit (email),
+            Hugging Face (speech transcription), and Cloudflare (hosting). Each processes
+            data under its own terms and only for the purposes above. Some of them are in
+            the United States; transfers rely on the UK/EU standard contractual clauses or
+            an equivalent safeguard.
+          </p>
+          <p>
+            We do not sell personal data, and we do not share it for advertising.
+          </p>
+        </Section>
+
+        <Section title="How long we keep it">
+          <ul className="list">
+            <li>Analytics: the retention period set in our GA4 property, at most 14 months.</li>
+            <li>
+              Newsletter: until you unsubscribe, plus a short suppression record so we do not
+              email you again by mistake.
+            </li>
+            <li>Demo uploads: not retained by us after the request completes.</li>
+            <li>Email: as long as needed to deal with your enquiry.</li>
+          </ul>
+        </Section>
+
+        <Section title="Your rights">
+          <p>
+            You can ask for a copy of your data, have it corrected or deleted, restrict or
+            object to processing, or withdraw consent. Email{' '}
+            <a className="link" href="mailto:dolphins@chrisransford.com">
+              dolphins@chrisransford.com
+            </a>{' '}
+            and we will respond within 30 days. If you are in the UK you can complain to the
+            Information Commissioner&apos;s Office (ico.org.uk); in the EU, to your local
+            supervisory authority.
+          </p>
+        </Section>
+
+        <Section title="Children">
+          <p>
+            The site is not directed at children under 16, and we do not knowingly collect
+            their data. If you believe a child has submitted personal data, contact us and we
+            will remove it.
+          </p>
+        </Section>
+
+        <Section title="Changes">
+          <p>
+            If this policy changes in a way that matters, we will update the date above and,
+            where the change affects consent, ask again.
+          </p>
+        </Section>
+      </div>
+    </main>
+  )
+}
+
+function Section({ title, children }) {
+  return (
+    <section className="mb-12">
+      <h2 className="font-display text-xl font-semibold text-white mb-4">{title}</h2>
+      <div className="space-y-4 text-white/55 leading-relaxed text-[15px]">{children}</div>
+    </section>
+  )
+}

@@ -2,7 +2,7 @@ import { getPostsByResearcher } from '@/lib/blog';
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Diana Reiss | Dolphins Intuition',
+  title: 'Diana Reiss',
   description: 'Research profile: Dr. Diana Reiss, cognitive biologist and marine mammal researcher.',
 };
 

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Researchers | Dolphins Intuition',
+  title: 'Researchers',
   description: 'Meet the scientists at the forefront of dolphin research and interspecies communication.',
 };
 

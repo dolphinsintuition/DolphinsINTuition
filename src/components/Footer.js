@@ -1,3 +1,6 @@
+import Link from 'next/link'
+import CookieSettingsLink from './CookieSettingsLink'
+
 export default function Footer() {
   return (
     <footer className="border-t border-white/5 py-10 mt-20">
@@ -6,9 +9,13 @@ export default function Footer() {
           <span className="gradient-text font-display font-semibold">DolphinsIntuition</span>
           <span>— Listening at the edge of language.</span>
         </div>
-        <div className="flex gap-6">
+        <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
           <a href="https://huggingface.co/dolphinsintuition" target="_blank" rel="noopener" className="hover:text-teal-bio transition-colors">HuggingFace</a>
           <a href="https://github.com/dolphinsintuition" target="_blank" rel="noopener" className="hover:text-teal-bio transition-colors">GitHub</a>
+          <Link href="/blog/" className="hover:text-teal-bio transition-colors">Blog</Link>
+          <Link href="/privacy/" className="hover:text-teal-bio transition-colors">Privacy</Link>
+          <Link href="/cookies/" className="hover:text-teal-bio transition-colors">Cookies</Link>
+          <CookieSettingsLink className="hover:text-teal-bio transition-colors" />
         </div>
         <span>© 2026 Dolphins Intuition</span>
       </div>

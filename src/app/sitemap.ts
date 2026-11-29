@@ -1,0 +1,43 @@
+import type { MetadataRoute } from 'next'
+import { getAllBlogPosts } from '@/lib/blog'
+
+export const dynamic = 'force-static'
+
+const BASE = 'https://dolphinsintuition.com'
+
+// trailingSlash: true — every URL below must carry the trailing slash.
+const pages: Array<{ path: string; priority: number; changeFrequency: 'weekly' | 'monthly' | 'yearly' }> = [
+  { path: '/', priority: 1, changeFrequency: 'weekly' },
+  { path: '/research/', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/science/', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/demo/', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/mission/', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/about/', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/blog/', priority: 0.7, changeFrequency: 'weekly' },
+  { path: '/newsletter/', priority: 0.6, changeFrequency: 'monthly' },
+  { path: '/log/', priority: 0.5, changeFrequency: 'monthly' },
+  { path: '/research/diana-reiss/', priority: 0.5, changeFrequency: 'yearly' },
+  { path: '/contact/', priority: 0.4, changeFrequency: 'yearly' },
+  { path: '/privacy/', priority: 0.3, changeFrequency: 'yearly' },
+  { path: '/cookies/', priority: 0.3, changeFrequency: 'yearly' },
+]
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const now = new Date()
+
+  const staticPages = pages.map((page) => ({
+    url: `${BASE}${page.path}`,
+    lastModified: now,
+    changeFrequency: page.changeFrequency,
+    priority: page.priority,
+  }))
+
+  const posts = getAllBlogPosts().map((post) => ({
+    url: `${BASE}/blog/${post.slug}/`,
+    lastModified: post.metadata.date ? new Date(post.metadata.date) : now,
+    changeFrequency: 'yearly' as const,
+    priority: 0.5,
+  }))
+
+  return [...staticPages, ...posts]
+}

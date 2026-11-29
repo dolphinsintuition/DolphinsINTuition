@@ -158,3 +158,26 @@ h1, h2, h3, h4 {
 .particle-shimmer {
   animation: particle-shimmer 8s ease-in-out infinite;
 }
+/* ── Legal pages (/privacy, /cookies) ────────────────────────────────────── */
+.legal .link {
+  color: #00d4b8;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.legal .link:hover {
+  color: #00e5cc;
+}
+.legal .subhead {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-top: 1.25rem;
+  margin-bottom: 0.25rem;
+}
+.legal .list {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.legal .list li {
+  margin-bottom: 0.5rem;
+}

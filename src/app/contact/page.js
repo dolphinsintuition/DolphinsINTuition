@@ -1,5 +1,5 @@
 export const metadata = {
-  title: 'Contact | Dolphins Intuition',
+  title: 'Contact',
   description:
     'Get in touch with the Dolphins Intuition project — field recordings, research collaboration, or general enquiries.',
 };

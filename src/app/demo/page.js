@@ -1,5 +1,6 @@
 'use client'
 import { useState, useRef } from 'react'
+import { trackEvent } from '../../lib/consent'
 
 export default function Demo() {
   const [file, setFile]         = useState(null)
@@ -30,9 +31,14 @@ export default function Demo() {
       const data = await response.json()
       setResult(data)
       setStatus('done')
+      trackEvent('demo_analysis_completed', { model: 'whisper-large-v3' })
     } catch (e) {
       setErrorMsg(e.message)
       setStatus('error')
+      trackEvent('demo_analysis_failed', {
+        model: 'whisper-large-v3',
+        reason: String(e.message || 'unknown').slice(0, 100),
+      })
     }
   }
 

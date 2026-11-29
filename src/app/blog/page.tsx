@@ -3,7 +3,7 @@ import Link from 'next/link';
 import NewsletterForm from '@/components/NewsletterForm';
 
 export const metadata = {
-  title: 'Blog | Dolphins Intuition',
+  title: 'Blog',
   description: 'Research insights and stories from the dolphin communication frontier.',
 };
 

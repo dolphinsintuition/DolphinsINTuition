@@ -1,5 +1,5 @@
 export const metadata = {
-  title: 'Research Hub — Dolphins Intuition',
+  title: 'Research Hub',
   description: 'Research briefs, key papers, datasets, and leading scientists in cetacean communication and AI. The most current view of what science knows about dolphin intelligence.',
 }
 

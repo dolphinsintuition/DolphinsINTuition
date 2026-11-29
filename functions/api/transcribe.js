@@ -8,6 +8,9 @@
 
 const HF_URL = 'https://router.huggingface.co/hf-inference/models/openai/whisper-large-v3'
 const MAX_BYTES = 25 * 1024 * 1024 // matches the "max 25 MB" shown on /demo
+// Upstream failures use 424, not 502: on dolphinsintuition.com, Cloudflare replaced the body of our
+// 502 with its own "error code: 502" text, so /demo could not show the reason. pages.dev kept it.
+const UPSTREAM_FAILED = 424
 
 const reply = (status, body) =>
   new Response(JSON.stringify(body), {
@@ -76,7 +79,7 @@ export async function onRequestPost({ request, env }) {
     })
     if (!res.ok) {
       console.error(`transcribe: HuggingFace returned HTTP ${res.status}`)
-      return reply(502, {
+      return reply(UPSTREAM_FAILED, {
         error:
           res.status === 503
             ? 'The model is warming up. Try again in 30 seconds.'
@@ -86,6 +89,6 @@ export async function onRequestPost({ request, env }) {
     return reply(200, await res.json())
   } catch (error) {
     console.error(`transcribe: no usable reply from HuggingFace (${error.name})`)
-    return reply(502, { error: 'The transcription service did not respond. Please try again.' })
+    return reply(UPSTREAM_FAILED, { error: 'The transcription service did not respond. Please try again.' })
   }
 }

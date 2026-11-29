@@ -15,13 +15,11 @@ export default function Demo() {
     setErrorMsg('')
 
     try {
-      // Create FormData and send to server-side API route
-      const formData = new FormData()
-      formData.append('audio', file)
-
-      const response = await fetch('/api/analyse', {
+      // The HuggingFace token stays on the server: see functions/api/transcribe.js
+      const response = await fetch('/api/transcribe', {
         method: 'POST',
-        body: formData,
+        headers: { 'Content-Type': file.type.startsWith('audio/') ? file.type : 'audio/wav' },
+        body: file,
       })
 
       if (!response.ok) {

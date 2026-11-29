@@ -28,6 +28,14 @@ jobs:
         run: node scripts/verify-export.js
 
 
+      # `wrangler pages deploy` also compiles and uploads ./functions from the directory it runs in
+      # (the repo root), not from inside out/. Keep functions/ at the root and do not set
+      # workingDirectory here, or /api/transcribe silently drops out of the deploy.
+      #
+      # HF_TOKEN (used by functions/api/transcribe.js) is a Cloudflare Pages secret that Chris sets:
+      #   wrangler pages secret put HF_TOKEN --project-name dolphins-intuition
+      # Never pass it to the build step, and never give it a NEXT_PUBLIC_ name: Next.js copies
+      # those into the browser bundle.
       - uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}

@@ -57,8 +57,9 @@ export default function PrivacyPage() {
 
           <h3 className="subhead">The newsletter — what you type</h3>
           <p>
-            The signup form posts your email address directly to Kit (ConvertKit), our
-            email provider. Kit runs the confirmation step and stores the subscription.
+            The signup form sends your email address to our website, which passes it to
+            Kit (ConvertKit), our email provider. Kit runs the confirmation step and
+            stores the subscription.
             We receive your email address and, if you confirm, the fact that you
             subscribed. We use it only to send the newsletter; every issue has an
             unsubscribe link. We do not sell or rent the list.

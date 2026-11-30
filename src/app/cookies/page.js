@@ -110,9 +110,10 @@ export default function CookiesPage() {
             Third-party cookies
           </h2>
           <p>
-            When you submit the newsletter form you leave this site for Kit
-            (app.kit.com), which sets its own cookies there to run the confirmation step.
-            Those are covered by Kit&apos;s policy, not this one. Nothing on
+            Submitting the newsletter form keeps you on this site, and the form sets no
+            cookies. If you follow a link in an email from Kit, our email provider, Kit
+            may set its own cookies on its pages. Those are covered by Kit&apos;s policy,
+            not this one. Nothing on
             dolphinsintuition.com sets advertising or social-media cookies.
           </p>
         </section>

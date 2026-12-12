@@ -184,10 +184,16 @@ export default function RootLayout({ children }) {
             />
             <Script id="ga4-init" strategy="afterInteractive">
               {`
-                gtag('config', '${GA_ID}', {
-                  allow_google_signals: false,
-                  allow_ad_personalization_signals: false,
-                });
+                // The production alias (*.pages.dev) and preview deployments share
+                // this build. They must never report into the property.
+                var gaHost = location.hostname;
+                var gaIsPagesDev = gaHost === 'pages.dev' || gaHost.endsWith('.pages.dev');
+                if (!gaIsPagesDev) {
+                  gtag('config', '${GA_ID}', {
+                    allow_google_signals: false,
+                    allow_ad_personalization_signals: false,
+                  });
+                }
               `}
             </Script>
           </>

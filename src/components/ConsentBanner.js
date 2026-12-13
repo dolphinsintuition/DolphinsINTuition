@@ -33,6 +33,12 @@ export default function ConsentBanner() {
 
     if (stored) {
       setAnalytics(stored.analytics)
+      // Returning visitors: re-assert the stored decision so GA4 receives a
+      // consent "update" on every load. The inline script in the root layout
+      // only sends "default", and GA4's Consent Settings page ignores defaults —
+      // so without this every returning visitor reads as "signals inactive".
+      // Safe before gtag.js loads: pushGtag queues onto dataLayer.
+      updateConsent(stored.analytics)
     } else {
       timer = setTimeout(() => setOpen(true), 900)
     }

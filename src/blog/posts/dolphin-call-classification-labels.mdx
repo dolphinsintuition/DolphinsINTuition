@@ -54,10 +54,11 @@ First, a metadata-only model: using nothing but the recording's sample rate and 
 
 Then the harder test. Hold the sample rate fixed — same device, same settings — and ask whether species are still separable:
 
-- **81,920 Hz** — 417 clips, 3 species: **86.6% ± 10.9** against a 21.9% baseline, **15/15 folds**.
+- **81,920 Hz** — 618 clips, 7 species: **68.5% ± 7.2** against a 16.4% baseline, **15/15 folds**.
+- **80,000 Hz** — 777 clips, 4 species: 79.6% ± 19.9 against a 50.4% baseline, **15/15 folds**.
 - **60,600 Hz** — 467 clips, 3 species: 74.4% ± 32.2 against a 24.2% baseline, 12/15 folds.
 
-At 81.92 kHz the model is stable and far above baseline. At 60.6 kHz it is high but variable — small groups, three species. These are not the full 13-way task; they are 3-species subsets chosen because those recordings share one sample rate. But they show the acoustic signal survives when the hardware does not change.
+Pooled across the three rates: **74.2% against a 30.3% baseline.** At 81.92 kHz the model is stable and far above baseline across seven species. At 80 kHz it is strong but variable; at 60.6 kHz it is high but variable, with only nine recording groups. These are not the full 13-way task; they are 3- to 7-species subsets chosen because those recordings share one sample rate. But they show the acoustic signal survives when the hardware does not change.
 
 **Strength of evidence: early but tested.** One dataset, 13 species, no cross-site test yet. The fixed-hardware result makes a hardware-only explanation unlikely; it does not prove species-specific vocal identity.
 

@@ -81,7 +81,7 @@ export default function Home() {
             We tried to classify dolphin calls. The labels were the problem.
           </h3>
           <p className="text-white/40 text-sm leading-relaxed max-w-3xl">
-            What 5,400 recordings taught us about our own test — and the first result that beat a baseline.
+            What 5,400 recordings taught us about our own test — and why the result did not survive a new ocean.
           </p>
         </Link>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

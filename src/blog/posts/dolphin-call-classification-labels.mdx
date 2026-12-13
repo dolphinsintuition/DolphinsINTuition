@@ -1,0 +1,78 @@
+---
+title: "We tried to classify dolphin calls. The labels were the problem."
+date: "2026-12-13"
+author: "DolphinsIntuition"
+excerpt: "Our model kept guessing the most common label. The bug was in how we tested it — and fixing it produced our first result that beats a baseline: dolphin species."
+tags: ["machine-learning", "bioacoustics", "species-classification", "research", "behind-the-scenes"]
+---
+
+For six weeks we tried to teach a small neural network to tell dolphin call types apart. It kept guessing the same label. The problem was not the network, and not the audio. It was the way we were testing it — and the labels we were asking it to learn.
+
+## What we set out to do
+
+We downloaded 10,517 dolphin recordings from the Watkins Marine Mammal Sound Database, turned 5,403 of them into 128-band spectrograms, and trained a small CNN to predict the database's call-type tag: *whistle*, *click*, *burst pulse*, or a combination.
+
+The honest result: **50.75% accuracy against a 50.75% majority baseline.** The model had learned to always answer *click;whistle*, the most common tag. Weighting the rare classes made it worse (26.6%). Collapsing 16 tags into four still landed 0.8 points below the new baseline.
+
+In plain terms: no learning.
+
+## The test was the problem
+
+We split the data by "recording" — the clip id minus its last two characters — so clips from the same recording could not sit on both sides of the split. That is the right instinct. But when we checked, the proxy produced only **87 groups for 5,403 clips**.
+
+A single 20% split moved about 17 groups. The majority baseline — the score you get by always guessing the most common class — swung from **32% to 87%**, depending on which groups landed in validation.
+
+That means every earlier comparison, including our own "40% versus 50%" and "30% versus 50%" results, was one noisy draw. We were measuring the split, not the model.
+
+The Watkins metadata has no recording id, so the group is a proxy: the prefix of the clip id. Mixed-species tracks exist, and some groups contain more than one species. That is a real property of the recordings, not a bug we could fix by renaming.
+
+## A different question
+
+Call-type tags are metadata. 37.5% of clips are labelled *click;whistle* and 15.6% are *Unknown*. They are not per-clip annotations, and a model can score well by learning the prior.
+
+Species labels are different: they come from the recording metadata and are reliable. If the recordings carry species information, a model should be able to learn it. If they don't, no architecture will save us.
+
+We kept the same spectrograms, used **13 species with at least two recording groups (5,356 clips)**, dropped four rare species and said so, and replaced the single split with **5-fold stratified group cross-validation**, repeated for three seeds.
+
+## What we found
+
+We summarised each clip with **640 numbers** — mean, spread, maximum and quartiles of energy per mel band — and trained a plain logistic regression.
+
+It reached **41.1% accuracy against a 16.0% majority baseline**, and beat the baseline on **all 15 folds**. A random forest did nearly as well (39.7%).
+
+Per species (mean F1): Spinner 0.72; Pantropical Spotted 0.47; Common 0.46; Rough-toothed 0.43; Grampus/Risso's 0.39; Bottlenose 0.35; White-sided 0.28; White-beaked 0.25; Striped 0.23; Fraser's 0.22; Clymene 0.10; Atlantic Spotted 0.02; Amazon River 0.00.
+
+![Mean F1 by species — logistic regression on 640 spectrogram features, 13 species, 5-fold stratified group cross-validation](/blog/species-f1.png)
+
+The CNN, on the same folds, reached just 23% and 15% on its first two folds, so we stopped it. The features are doing the work; the network is not.
+
+**Strength of evidence: early benchmark.** One dataset, 13 species, no external validation, and a known recording-condition confound. Treat the number as a floor for what a better model should beat, not as a capability claim.
+
+## What this means — and what it doesn't
+
+It means the recordings contain species information that a simple model can pick up. That is a real, repeatable result: 15 out of 15 folds, a 25-point margin, and a spread of about 3 points.
+
+It does **not** mean we can identify a dolphin by its voice in the wild. The recordings differ by site, hydrophone and year, and those conditions are correlated with species. Grouping by track stops the same track leaking across the split, but it cannot separate species from recording conditions. A matched-condition or cross-site test is the next honest check.
+
+It is not a decoder, a translation system, or evidence that dolphins have been understood. It is a species classifier trained on a public database. The project line is unchanged: **interaction, not translation.**
+
+## Why we are publishing the failure
+
+It would have been easy to publish "40% accuracy" and move on. We nearly did. The split bug would have made any follow-up look like progress or regression at random.
+
+Publishing the failure is cheaper than building on it. It also shows the part of research that rarely makes the website: the label audit, the broken test, and the decision to change the question.
+
+## What's next
+
+- Test pretrained audio embeddings on the same folds. If they beat 41%, they become the new baseline.
+- Run the confound test: train on some recording conditions and test on others. If the signal survives, the claim gets stronger; if it collapses, we say so.
+- Improve the weak species only after that. More model capacity will not fix a data problem.
+
+## How it was measured
+
+- 10,517 clips downloaded; 5,403 with spectrograms; 5,356 in the species benchmark (13 species, 83 recording groups).
+- 640 features per clip; logistic regression and random forest; standardisation fitted on the training fold only.
+- 5-fold `StratifiedGroupKFold` over the recording prefix, seeds 42/43/44; the majority baseline is computed inside each fold, not globally.
+- Code and raw numbers are kept in the project. This is a benchmark on one public dataset, not a product claim.
+
+*Project line: interaction, not translation.*

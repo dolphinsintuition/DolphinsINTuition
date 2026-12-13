@@ -2,7 +2,7 @@
 title: "We tried to classify dolphin calls. The labels were the problem."
 date: "2026-12-13"
 author: "DolphinsIntuition"
-excerpt: "Our model kept guessing the most common label. The bug was in how we tested it — and fixing it produced our first result that beats a baseline: dolphin species."
+excerpt: "Our model kept guessing the most common label. Fixing the test produced our first result that beats a baseline — then we tested it on a different ocean, and it failed."
 tags: ["machine-learning", "bioacoustics", "species-classification", "research", "behind-the-scenes"]
 ---
 
@@ -60,13 +60,29 @@ Then the harder test. Hold the sample rate fixed — same device, same settings 
 
 Pooled across the three rates: **74.2% against a 30.3% baseline.** At 81.92 kHz the model is stable and far above baseline across seven species. At 80 kHz it is strong but variable; at 60.6 kHz it is high but variable, with only nine recording groups. These are not the full 13-way task; they are 3- to 7-species subsets chosen because those recordings share one sample rate. But they show the acoustic signal survives when the hardware does not change.
 
-**Strength of evidence: early but tested.** One dataset, 13 species, no cross-site test yet. The fixed-hardware result makes a hardware-only explanation unlikely; it does not prove species-specific vocal identity.
+## Then we tested it on a different ocean
+
+We froze the model and ran it on the open **Madeira odontocete dataset** — 35 recordings from 2022–2025, five species that overlap our training set, **491 fifteen-second clips**.
+
+It did not transfer.
+
+- **Restricted 5-way accuracy: 20.0%** — chance is 20%.
+- **Balanced 5-way accuracy: 19.6%.**
+- **Full 13-way accuracy: 1.4%.** The external majority class alone scores 28.3%.
+- Per-species recall: common 47%, bottlenose 32%, Atlantic spotted 19%, Risso's 0%, rough-toothed 0%.
+- A per-clip normalisation variant did not rescue it (21.4% restricted, 19.9% balanced).
+
+The model was confident — mean confidence 0.76 — and wrong. The two datasets differ in level and dynamic range (feature mean −19.5 dB for Watkins versus −41.8 dB for Madeira), in clip shape, and in recording conditions. The signal we measured within Watkins was real inside that dataset; it was not a general species signature.
+
+**This is the result we needed.** It stops us claiming a capability we do not have, and it makes the next question honest: can any representation transfer across sites?
+
+**Strength of evidence: within-dataset only.** One dataset, 13 species. The fixed-hardware result shows the signal is not only the hydrophone, but the cross-site test below failed; this is not a general species identifier.
 
 ## What this means — and what it doesn't
 
 It means the recordings contain species information that a simple model can pick up. That is a real, repeatable result: 15 out of 15 folds, a 25-point margin, and a spread of about 3 points.
 
-It does **not** mean we can identify a dolphin by its voice in the wild. The recordings differ by site, hydrophone and year. Grouping by track stops the same track leaking across the split, and the fixed-sample-rate test shows the signal is not only the hydrophone — but a cross-site test is still needed before any stronger claim.
+It does **not** mean we can identify a dolphin by its voice in the wild. The recordings differ by site, hydrophone and year. We tested that directly: the cross-site test above fell to chance. The species signal is dataset-specific, not a general identifier.
 
 It is not a decoder, a translation system, or evidence that dolphins have been understood. It is a species classifier trained on a public database. The project line is unchanged: **interaction, not translation.**
 
@@ -78,8 +94,8 @@ Publishing the failure is cheaper than building on it. It also shows the part of
 
 ## What's next
 
-- Test pretrained audio embeddings on the same folds. If they beat 41%, they become the new baseline.
-- Extend the fixed-hardware test to more sample rates and species; a cross-site test remains the strongest check. If the signal survives, the claim gets stronger; if it collapses, we say so.
+- Test pretrained audio embeddings on **both** datasets; if they transfer, they become the new baseline.
+- Do not claim cross-site species identification. The next honest test is whether embeddings transfer; domain adaptation would consume the only external site.
 - Improve the weak species only after that. More model capacity will not fix a data problem.
 
 ## How it was measured

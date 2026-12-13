@@ -78,7 +78,7 @@ export default function BlogPage() {
           </div>
         )}
 
-        <div className="mt-16 pt-12 border-t border-gray-200">
+        <div className="mt-16 rounded-lg bg-slate-900 p-8">
           <NewsletterForm />
         </div>
       </div>

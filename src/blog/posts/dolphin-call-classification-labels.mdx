@@ -46,13 +46,26 @@ Per species (mean F1): Spinner 0.72; Pantropical Spotted 0.47; Common 0.46; Roug
 
 The CNN, on the same folds, reached just 23% and 15% on its first two folds, so we stopped it. The features are doing the work; the network is not.
 
-**Strength of evidence: early benchmark.** One dataset, 13 species, no external validation, and a known recording-condition confound. Treat the number as a floor for what a better model should beat, not as a capability claim.
+## Was it just the hydrophone?
+
+That caveat deserved a test. Two of them.
+
+First, a metadata-only model: using nothing but the recording's sample rate and duration, the same 5-fold × 3-seed protocol reaches **28.7% against the 16.0% baseline** (sample rate alone; duration alone 17.9%). So roughly half of the 25-point gap could be recording hardware, not dolphin acoustics.
+
+Then the harder test. Hold the sample rate fixed — same device, same settings — and ask whether species are still separable:
+
+- **81,920 Hz** — 417 clips, 3 species: **86.6% ± 10.9** against a 21.9% baseline, **15/15 folds**.
+- **60,600 Hz** — 467 clips, 3 species: 74.4% ± 32.2 against a 24.2% baseline, 12/15 folds.
+
+At 81.92 kHz the model is stable and far above baseline. At 60.6 kHz it is high but variable — small groups, three species. These are not the full 13-way task; they are 3-species subsets chosen because those recordings share one sample rate. But they show the acoustic signal survives when the hardware does not change.
+
+**Strength of evidence: early but tested.** One dataset, 13 species, no cross-site test yet. The fixed-hardware result makes a hardware-only explanation unlikely; it does not prove species-specific vocal identity.
 
 ## What this means — and what it doesn't
 
 It means the recordings contain species information that a simple model can pick up. That is a real, repeatable result: 15 out of 15 folds, a 25-point margin, and a spread of about 3 points.
 
-It does **not** mean we can identify a dolphin by its voice in the wild. The recordings differ by site, hydrophone and year, and those conditions are correlated with species. Grouping by track stops the same track leaking across the split, but it cannot separate species from recording conditions. A matched-condition or cross-site test is the next honest check.
+It does **not** mean we can identify a dolphin by its voice in the wild. The recordings differ by site, hydrophone and year. Grouping by track stops the same track leaking across the split, and the fixed-sample-rate test shows the signal is not only the hydrophone — but a cross-site test is still needed before any stronger claim.
 
 It is not a decoder, a translation system, or evidence that dolphins have been understood. It is a species classifier trained on a public database. The project line is unchanged: **interaction, not translation.**
 
@@ -65,7 +78,7 @@ Publishing the failure is cheaper than building on it. It also shows the part of
 ## What's next
 
 - Test pretrained audio embeddings on the same folds. If they beat 41%, they become the new baseline.
-- Run the confound test: train on some recording conditions and test on others. If the signal survives, the claim gets stronger; if it collapses, we say so.
+- Extend the fixed-hardware test to more sample rates and species; a cross-site test remains the strongest check. If the signal survives, the claim gets stronger; if it collapses, we say so.
 - Improve the weak species only after that. More model capacity will not fix a data problem.
 
 ## How it was measured

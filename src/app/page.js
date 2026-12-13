@@ -72,6 +72,18 @@ export default function Home() {
             View all →
           </Link>
         </div>
+        <Link
+          href="/blog/dolphin-call-classification-labels"
+          className="group block glow-border rounded-2xl p-6 md:p-8 bg-ocean-deep hover:bg-ocean-mid transition-colors mb-8"
+        >
+          <p className="text-teal-bio text-xs font-medium tracking-[0.2em] uppercase mb-2">New research post</p>
+          <h3 className="font-display font-semibold text-white text-xl md:text-2xl mb-2 group-hover:text-teal-bio transition-colors">
+            We tried to classify dolphin calls. The labels were the problem.
+          </h3>
+          <p className="text-white/40 text-sm leading-relaxed max-w-3xl">
+            What 5,400 recordings taught us about our own test — and the first result that beat a baseline.
+          </p>
+        </Link>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {briefs.map((b, i) => (
             <Link key={i} href={b.href} className="group block glow-border rounded-2xl p-6 bg-ocean-deep hover:bg-ocean-mid transition-colors">

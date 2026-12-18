@@ -89,8 +89,9 @@ const jsonLdOrganization = {
     name: 'Chris Ransford',
   },
   sameAs: [
-    'https://twitter.com/DolphinsIntuition',
+    'https://x.com/DolphinsIntuition',
     'https://linkedin.com/company/dolphins-intuition',
+    'https://www.youtube.com/@DolphinsIntuition',
   ],
   contactPoint: {
     '@type': 'ContactPoint',

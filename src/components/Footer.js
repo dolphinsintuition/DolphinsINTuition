@@ -12,6 +12,9 @@ export default function Footer() {
         <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
           <a href="https://huggingface.co/dolphinsintuition" target="_blank" rel="noopener" className="hover:text-teal-bio transition-colors">HuggingFace</a>
           <a href="https://github.com/dolphinsintuition" target="_blank" rel="noopener" className="hover:text-teal-bio transition-colors">GitHub</a>
+          <a href="https://www.linkedin.com/company/dolphins-intuition/" target="_blank" rel="noopener" className="hover:text-teal-bio transition-colors">LinkedIn</a>
+          <a href="https://x.com/DolphinsIntuition" target="_blank" rel="noopener" className="hover:text-teal-bio transition-colors">X</a>
+          <a href="https://www.youtube.com/@DolphinsIntuition" target="_blank" rel="noopener" className="hover:text-teal-bio transition-colors">YouTube</a>
           <Link href="/blog/" className="hover:text-teal-bio transition-colors">Blog</Link>
           <Link href="/privacy/" className="hover:text-teal-bio transition-colors">Privacy</Link>
           <Link href="/cookies/" className="hover:text-teal-bio transition-colors">Cookies</Link>

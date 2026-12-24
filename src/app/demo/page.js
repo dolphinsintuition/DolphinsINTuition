@@ -46,21 +46,27 @@ export default function Demo() {
 
   return (
     <div className="max-w-2xl mx-auto px-6 py-20">
-      <p className="text-teal-bio text-sm tracking-widest uppercase mb-4">Demo</p>
+      <p className="text-teal-bio text-sm tracking-widest uppercase mb-4">Failure-mode explorer</p>
       <h1 className="font-display text-4xl md:text-5xl font-bold text-white mb-4">
-        Upload a dolphin recording.
+        Watch a speech model invent words from dolphin audio.
       </h1>
-      <p className="text-white/50 mb-3 leading-relaxed">
-        Submit a WAV or MP3 of dolphin vocalizations. Whisper transcribes the acoustic
-        content — a foundation layer while we await DolphinGemma's public release.
-        Results are AI output, not translations.
+      <p className="text-white/50 mb-4 leading-relaxed">
+        Whisper was trained on human speech. It has never heard a dolphin. Upload a
+        recording and see what it produces anyway — the output is a failure mode, not a
+        translation, and publishing that failure is the point. It is how we test what AI
+        can and cannot do with cetacean audio.
       </p>
-      <div className="flex items-center gap-2 mb-10">
+      <ul className="text-white/40 text-sm space-y-1 mb-6">
+        <li>· confident punctuation over clicks</li>
+        <li>· invented words, borrowed from human speech</li>
+        <li>· no distinction between a whistle and a burst pulse</li>
+      </ul>
+      <div className="flex items-center gap-2 mb-10 flex-wrap">
         <span className="text-xs text-teal-bio/60 border border-teal-bio/20 rounded-full px-3 py-1">
-          Powered by Whisper large-v3
+          Whisper large-v3 — never trained on dolphins
         </span>
         <span className="text-xs text-white/20 border border-white/10 rounded-full px-3 py-1">
-          DolphinGemma — coming when released
+          DolphinGemma — not yet evaluable
         </span>
       </div>
 
@@ -120,8 +126,8 @@ export default function Demo() {
 
       {status === 'done' && result && (
         <div className="mt-8 glow-border rounded-xl p-6 bg-ocean-deep">
-          <p className="text-teal-bio text-xs uppercase tracking-widest mb-1">Whisper Transcription</p>
-          <p className="text-white/30 text-xs mb-4">AI output — not a translation</p>
+          <p className="text-teal-bio text-xs uppercase tracking-widest mb-1">What Whisper produced</p>
+          <p className="text-white/30 text-xs mb-4">Failure mode — not a translation</p>
           {transcript ? (
             <p className="text-white/80 text-base leading-relaxed">{transcript}</p>
           ) : (

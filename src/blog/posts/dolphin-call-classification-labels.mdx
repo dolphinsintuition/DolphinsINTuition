@@ -78,6 +78,8 @@ The model was confident — mean confidence 0.76 — and wrong. The two datasets
 
 We also tried pretrained embeddings. **AudioSet AST embeddings** reach **42.6% within Watkins** (15/15 folds) but **24.6% on Madeira's five species** — still below the 28.3% majority, with balanced accuracy 20.8% (chance is 20%). They predict common dolphin for almost everything (89% recall on common, 0–12% on the other four).
 
+One more check: a model trained on **Madeira itself** reaches **34.9%** against an 18.9% baseline (five-fold grouped CV), while adding Watkins to its training does not help (33.8%). The species signal is real at a site with labels — the failure is transfer.
+
 Two model families, the same crossing. **This species-ID line stops here.**
 
 **Strength of evidence: within-dataset only.** One dataset, 13 species. The fixed-hardware result shows the signal is not only the hydrophone, but the cross-site test below failed; this is not a general species identifier.

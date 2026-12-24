@@ -76,6 +76,10 @@ The model was confident — mean confidence 0.76 — and wrong. The two datasets
 
 **This is the result we needed.** It stops us claiming a capability we do not have, and it makes the next question honest: can any representation transfer across sites?
 
+We also tried pretrained embeddings. **AudioSet AST embeddings** reach **42.6% within Watkins** (15/15 folds) but **24.6% on Madeira's five species** — still below the 28.3% majority, with balanced accuracy 20.8% (chance is 20%). They predict common dolphin for almost everything (89% recall on common, 0–12% on the other four).
+
+Two model families, the same crossing. **This species-ID line stops here.**
+
 **Strength of evidence: within-dataset only.** One dataset, 13 species. The fixed-hardware result shows the signal is not only the hydrophone, but the cross-site test below failed; this is not a general species identifier.
 
 ## What this means — and what it doesn't
@@ -94,7 +98,7 @@ Publishing the failure is cheaper than building on it. It also shows the part of
 
 ## What's next
 
-- Test pretrained audio embeddings on **both** datasets; if they transfer, they become the new baseline.
+- Pretrained AudioSet embeddings were tested and also failed cross-site (24.6% vs 28.3% majority). The species-ID line stops here; the next work is a different target (whistle detection, individual signatures) or a new labelled site.
 - Do not claim cross-site species identification. The next honest test is whether embeddings transfer; domain adaptation would consume the only external site.
 - Improve the weak species only after that. More model capacity will not fix a data problem.
 

@@ -10,10 +10,10 @@ export const metadata = {
 const evaluations = [
   {
     name: 'Whisper large-v3 on seven field recordings',
-    status: 'Run — narrative published, numbers pending',
+    status: 'Run — evaluated',
     detail:
       'Seven recordings from public scientific archives, fed to a human-speech model one by one. The outputs were coherent but wrong: punctuation over clicks, invented words, no distinction between whistles and burst pulses.',
-    link: { href: '/log/', label: 'Read the log' },
+    link: { href: '/lab/whisper/', label: 'Read the evaluation' },
     tone: 'live',
   },
   {

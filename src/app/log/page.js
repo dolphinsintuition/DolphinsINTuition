@@ -10,7 +10,7 @@ const entries = [
     id: '001',
     date: 'June 8, 2026',
     title: 'What Whisper Hears When It Listens to Dolphins',
-    summary: 'We ran 7 real dolphin recordings through Whisper large-v3. The results were wrong in exactly the right ways.',
+    summary: 'We ran 6 real dolphin recordings through Whisper large-v3. The results were wrong in exactly the right ways.',
     tags: ['Audio Analysis', 'Whisper', 'First Experiment'],
     status: 'complete',
     content: {
@@ -20,7 +20,6 @@ This is the first time we have run any dolphin audio through our own infrastruct
 
       what: [
         { file: 'soundbible-dolphins-underwater.mp3', species: 'Bottlenose dolphin', source: 'SoundBible', size: '126 KB', type: 'Social vocalisations underwater' },
-        { file: 'soundbible-dolphins-clicks.mp3',     species: 'Bottlenose dolphin', source: 'SoundBible', size: '69 KB',  type: 'Click burst' },
         { file: 'zenodo-dolphin-pops-A.wav',          species: 'Allied male bottlenose', source: 'Zenodo 4943486', size: '965 KB', type: 'Burst-pulse coordination call' },
         { file: 'zenodo-dolphin-pops-B.wav',          species: 'Allied male bottlenose', source: 'Zenodo 4943486', size: '1.4 MB', type: 'Burst-pulse coordination call' },
         { file: 'zenodo-lowfreq-above__48khz.wav',    species: 'Bottlenose dolphin', source: 'Zenodo 5138356', size: '419 KB', type: 'Low-frequency channel only; no measurable energy above 8 kHz' },
@@ -33,7 +32,6 @@ They are the two Zenodo 5138356 files: zenodo-lowfreq-above__48khz.wav (419 KB) 
 
       results: [
         { file: 'Dolphins underwater', output: '"you"' },
-        { file: 'Dolphin clicks',      output: '"Mwah!"' },
         { file: 'Allied male pops A',  output: '"Thank you."' },
         { file: 'Allied male pops B',  output: '"All right."' },
         { file: 'zenodo-lowfreq-above__48khz.wav', output: '"you"' },
@@ -45,10 +43,6 @@ They are the two Zenodo 5138356 files: zenodo-lowfreq-above__48khz.wav (419 KB) 
         {
           label: '"you" — 3 files',
           text: `Dolphin whistles and sustained vocalisations carry strong harmonic energy around 1kHz — the same frequency range as the long vowel /uː/ in human speech. Whisper is a human speech model. It hears tone, finds the closest phoneme in its vocabulary, and outputs the vowel that fits. This is correct behaviour from a model doing its job. It just wasn't trained for this job.`,
-        },
-        {
-          label: '"Mwah!" — clicks',
-          text: `Echolocation clicks are percussive: brief, broadband energy bursts with no tonal structure. In human phoneme space, this maps cleanly to labial consonants — the sounds made when lips come together (/m/, /w/, /b/). The model is actually responding to real acoustic structure here. Clicks sound like consonants because both are brief transient events. Wrong species, right instinct.`,
         },
         {
           label: '"Thank you." / "All right." — allied male pops',

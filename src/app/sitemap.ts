@@ -16,6 +16,7 @@ const pages: Array<{ path: string; priority: number; changeFrequency: 'weekly' |
   { path: '/blog/', priority: 0.7, changeFrequency: 'weekly' },
   { path: '/newsletter/', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/log/', priority: 0.5, changeFrequency: 'monthly' },
+  { path: '/lab/', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/research/dolphingemma/', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/research/signature-whistles/', priority: 0.8, changeFrequency: 'yearly' },
   { path: '/research/diana-reiss/', priority: 0.5, changeFrequency: 'yearly' },

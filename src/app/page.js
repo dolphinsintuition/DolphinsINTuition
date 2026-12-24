@@ -9,29 +9,29 @@ export default function Home() {
         <OceanBackground />
         <div className="relative max-w-6xl mx-auto px-6 py-24 text-center">
           <p className="text-teal-bio text-sm font-medium tracking-[0.2em] uppercase mb-6 animate-fade-up">
-            AI × Cetacean Communication Research
+            Evaluation lab · dolphin audio · open results
           </p>
           <h1 className="font-display text-5xl md:text-7xl font-bold text-white leading-tight mb-6 animate-fade-up" style={{ animationDelay: '0.1s' }}>
-            What are dolphins<br />
-            <span className="gradient-text glow-teal">trying to tell us?</span>
+            We test AI on dolphin audio.<br />
+            <span className="gradient-text glow-teal">Then we publish what breaks.</span>
           </h1>
           <p className="text-white/50 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed animate-fade-up" style={{ animationDelay: '0.2s' }}>
-            We track the science of cetacean communication — from signature whistles
-            and burst-pulse clicks to the latest AI models like DolphinGemma —
-            and publish what we find, openly.
+            Whisper has never heard a dolphin. DolphinGemma we cannot evaluate yet. So we
+            run what exists on real recordings, write down where it fails, and keep the
+            failures in the record.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-up" style={{ animationDelay: '0.3s' }}>
             <Link
-              href="/research"
+              href="/demo"
               className="px-8 py-3.5 bg-teal-bio text-ocean-black font-semibold rounded-full hover:bg-teal-glow transition-colors font-display"
             >
-              Explore the Research
+              Try the demo
             </Link>
             <Link
-              href="/about"
+              href="/lab"
               className="px-8 py-3.5 border border-white/20 text-white/70 rounded-full hover:border-teal-bio hover:text-teal-bio transition-colors font-display"
             >
-              Our Mission
+              See the evaluations
             </Link>
           </div>
         </div>

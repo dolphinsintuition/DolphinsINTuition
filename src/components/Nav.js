@@ -20,6 +20,7 @@ export default function Nav() {
           <Link href="/mission"  className="hover:text-teal-bio transition-colors">Mission</Link>
           <Link href="/science"  className="hover:text-teal-bio transition-colors">Science</Link>
           <Link href="/research" className="hover:text-teal-bio transition-colors">Research</Link>
+          <Link href="/lab"      className="hover:text-teal-bio transition-colors">Lab</Link>
           <Link href="/log"      className="hover:text-teal-bio transition-colors">Log</Link>
           <Link href="/contact"  className="hover:text-teal-bio transition-colors">Contact</Link>
             <Link href="/newsletter" className="hover:text-teal-bio transition-colors">Newsletter</Link>
@@ -45,6 +46,7 @@ export default function Nav() {
           <Link href="/mission"  onClick={() => setOpen(false)} className="hover:text-teal-bio">Mission</Link>
           <Link href="/science"  onClick={() => setOpen(false)} className="hover:text-teal-bio">Science</Link>
           <Link href="/research" onClick={() => setOpen(false)} className="hover:text-teal-bio">Research</Link>
+          <Link href="/lab"      onClick={() => setOpen(false)} className="hover:text-teal-bio">Lab</Link>
           <Link href="/log"      onClick={() => setOpen(false)} className="hover:text-teal-bio">Log</Link>
           <Link href="/contact"  onClick={() => setOpen(false)} className="hover:text-teal-bio">Contact</Link>
           <Link href="/demo"     onClick={() => setOpen(false)} className="hover:text-teal-bio">Try Demo</Link>

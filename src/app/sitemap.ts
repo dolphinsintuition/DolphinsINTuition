@@ -18,6 +18,7 @@ const pages: Array<{ path: string; priority: number; changeFrequency: 'weekly' |
   { path: '/log/', priority: 0.5, changeFrequency: 'monthly' },
   { path: '/lab/', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/lab/whisper/', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/lab/dolphingemma-eval/', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/research/dolphingemma/', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/research/signature-whistles/', priority: 0.8, changeFrequency: 'yearly' },
   { path: '/research/diana-reiss/', priority: 0.5, changeFrequency: 'yearly' },

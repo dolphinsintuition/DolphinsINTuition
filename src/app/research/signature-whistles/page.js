@@ -120,6 +120,12 @@ export default function SignatureWhistlesPage() {
           </Link>
           .
         </p>
+
+        <p className="text-white/35 text-sm leading-relaxed">
+          <Link className="link" href="/lab/signature-whistle-benchmark/">
+            The signature-whistle identity benchmark — the design →
+          </Link>
+        </p>
       </article>
     </main>
   )

@@ -14,7 +14,7 @@ const entries = [
     tags: ['Audio Analysis', 'Whisper', 'First Experiment'],
     status: 'complete',
     content: {
-      why: `We have a demo page that lets visitors upload dolphin audio and get AI analysis. Before we can claim it works, we need to know what it actually does with real dolphin recordings. So we pulled 7 files from scientific repositories — Zenodo, mostly — and fed them through our Whisper backend one by one.
+      why: `We have a demo page that lets visitors upload dolphin audio and get AI analysis. Before we can claim it works, we need to know what it actually does with real dolphin recordings. So we pulled 6 files from scientific repositories — Zenodo, mostly — and fed them through our Whisper backend one by one.
 
 This is the first time we have run any dolphin audio through our own infrastructure. Entry 001.`,
 

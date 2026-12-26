@@ -138,7 +138,10 @@ export default function LabPage() {
             </li>
             <li>
               <strong className="text-white/80">Reproducible or it did not happen.</strong>{' '}
-              Inputs, settings and failure modes go in the record.
+              Inputs, settings and failure modes go in the record.{' '}
+              <Link className="link" href="/lab/reproducibility/">
+                How to re-run
+              </Link>
             </li>
           </ul>
         </Section>

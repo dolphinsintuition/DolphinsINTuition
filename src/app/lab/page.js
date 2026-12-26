@@ -22,6 +22,7 @@ const evaluations = [
     detail:
       'No public weights or inference endpoint that an independent team can call. Until there is, any claim about its accuracy — including ours — would be untestable. What we would measure is written down; the evaluation is not.',
     link: { href: '/research/dolphingemma/', label: 'What it is' },
+    link2: { href: '/lab/dolphingemma-eval/', label: 'How we would evaluate it' },
     tone: 'waiting',
   },
   {
@@ -84,9 +85,16 @@ export default function LabPage() {
                 <p className="text-white/55 text-[15px] leading-relaxed mb-3">
                   {item.detail}
                 </p>
-                <Link className="link text-sm" href={item.link.href}>
-                  {item.link.label} →
-                </Link>
+                <span className="flex flex-wrap gap-x-4 gap-y-1">
+                  <Link className="link text-sm" href={item.link.href}>
+                    {item.link.label} →
+                  </Link>
+                  {item.link2 && (
+                    <Link className="link text-sm" href={item.link2.href}>
+                      {item.link2.label} →
+                    </Link>
+                  )}
+                </span>
               </article>
             ))}
           </div>

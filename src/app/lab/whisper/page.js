@@ -1,9 +1,9 @@
 import Link from 'next/link'
 
 export const metadata = {
-  title: 'Whisper on dolphin audio — seven recordings, seven failures',
+  title: 'Whisper on dolphin audio — six recordings, six failures',
   description:
-    'Whisper large-v3 is a human-speech model. We fed it seven dolphin recordings and recorded what came back. The table, the counts, the acoustic explanation, and the limits of both.',
+    'Whisper large-v3 is a human-speech model. We fed it six dolphin recordings and recorded what came back. The table, the counts, the acoustic explanation, and the limits of both.',
   alternates: { canonical: 'https://dolphinsintuition.com/lab/whisper/' },
 }
 
@@ -13,12 +13,6 @@ const rows = [
     source: 'SoundBible · 126 KB',
     kind: 'Bottlenose dolphin, social vocalisations',
     output: '“you”',
-  },
-  {
-    file: 'Dolphin clicks',
-    source: 'SoundBible · 69 KB',
-    kind: 'Bottlenose dolphin, click burst',
-    output: '“Mwah!”',
   },
   {
     file: 'Allied male pops A',
@@ -55,9 +49,9 @@ const rows = [
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Whisper on dolphin audio — seven recordings, seven failures',
+  headline: 'Whisper on dolphin audio — six recordings, six failures',
   description:
-    'Whisper large-v3 on seven dolphin recordings: the outputs, the failure taxonomy, and the limits.',
+    'Whisper large-v3 on six dolphin recordings: the outputs, the failure taxonomy, and the limits.',
   author: { '@type': 'Organization', name: 'Dolphins Intuition' },
   publisher: {
     '@type': 'Organization',
@@ -80,10 +74,10 @@ export default function WhisperEvaluationPage() {
           Evaluation 001
         </p>
         <h1 className="font-display text-4xl md:text-5xl font-bold leading-tight mb-6">
-          Whisper on dolphin audio: seven recordings, seven failures
+          Whisper on dolphin audio: six recordings, six failures
         </h1>
         <p className="text-white/50 leading-relaxed mb-10">
-          Whisper large-v3 is a human-speech model. We fed it seven dolphin recordings from
+          Whisper large-v3 is a human-speech model. We fed it six dolphin recordings from
           public archives, one at a time, and wrote down exactly what came back. Below is
           the table, the counts, the acoustic explanation for each failure — and the limits
           of both. Last reviewed 24 December 2026.
@@ -92,8 +86,8 @@ export default function WhisperEvaluationPage() {
         <Section title="Method">
           <ul className="list">
             <li>
-              <strong className="text-white/80">Input</strong> — 7 files from public sources:
-              two from SoundBible and five from Zenodo records 4943486, 5138356 and 4967891.
+              <strong className="text-white/80">Input</strong> — 6 files from public sources:
+              one from SoundBible and five from Zenodo records 4943486, 5138356 and 4967891.
               Species: bottlenose dolphin (including allied males) and Heaviside’s dolphin.
             </li>
             <li>
@@ -139,20 +133,16 @@ export default function WhisperEvaluationPage() {
         <Section title="The counts">
           <ul className="list">
             <li>
-              <strong className="text-white/80">“you” — 3 of 7.</strong> Whistles and sustained
+              <strong className="text-white/80">“you” — 3 of 6.</strong> Whistles and sustained
               vocalisations with strong harmonic energy around 1 kHz.
             </li>
             <li>
-              <strong className="text-white/80">“Mwah!” — 1 of 7.</strong> An echolocation click
-              burst: brief, broadband transients.
-            </li>
-            <li>
-              <strong className="text-white/80">Two-syllable phrases — 3 of 7.</strong>{' '}
+              <strong className="text-white/80">Two-syllable phrases — 3 of 6.</strong>{' '}
               “Thank you.” twice, “All right.” once, from the two allied-male burst-pulse
               recordings and one low-frequency channel.
             </li>
             <li>
-              <strong className="text-white/80">7 of 7</strong> produced plausible-looking
+              <strong className="text-white/80">6 of 6</strong> produced plausible-looking
               English. None is a transcript of anything a dolphin said — there is no such
               thing to be right about.
             </li>
@@ -164,12 +154,6 @@ export default function WhisperEvaluationPage() {
             <strong className="text-white/80">Vowel from harmony — 3 files.</strong> Sustained
             dolphin calls carry harmonic energy near 1 kHz, the range a human vowel like /uː/
             occupies. A human-speech model maps that energy to the closest vowel it knows.
-          </p>
-          <p>
-            <strong className="text-white/80">Labial consonant from a click — 1 file.</strong>{' '}
-            Echolocation clicks are brief broadband bursts. In human phoneme space those look
-            like bilabial consonants — the sounds made when the lips come together (/m/, /w/,
-            /b/). Since both are brief transients, the mapping is not arbitrary.
           </p>
           <p>
             <strong className="text-white/80">Two syllables from a pop — 3 files.</strong>{' '}
@@ -191,13 +175,13 @@ export default function WhisperEvaluationPage() {
               recovers meaning from dolphin communication.
             </li>
             <li>
-              <strong className="text-white/80">Not a benchmark.</strong> n = 7, one pass per
+              <strong className="text-white/80">Not a benchmark.</strong> n = 6, one pass per
               file, no ground-truth labels, no blinded coding, no inter-rater agreement. These
               are counts of observed outputs, not an accuracy.
             </li>
             <li>
               <strong className="text-white/80">Not a verdict on Whisper.</strong> The claim is
-              narrow: on these seven inputs, this model produced these outputs. Change the
+              narrow: on these six inputs, this model produced these outputs. Change the
               inputs and you would get different ones.
             </li>
           </ul>
@@ -213,6 +197,15 @@ export default function WhisperEvaluationPage() {
             files, not evidence about what they contain. The full correction is in the{' '}
             <Link className="link" href="/log/">
               research log
+            </Link>
+            .
+          </p>
+          <p>
+            One recording was removed on 24 December for its licence, and this page
+            kept counting it until 26 December. It now covers six recordings;
+            the withdrawal and the corrected counts are in the{' '}
+            <Link className="link" href="/lab/corrections/">
+              corrections log
             </Link>
             .
           </p>

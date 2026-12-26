@@ -24,6 +24,7 @@ const pages: Array<{ path: string; priority: number; changeFrequency: 'weekly' |
   { path: '/lab/signature-whistle-benchmark/', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/research/diana-reiss/', priority: 0.5, changeFrequency: 'yearly' },
   { path: '/lab/why-not-translation/', priority: 0.7, changeFrequency: 'yearly' },
+  { path: '/lab/corrections/', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/contact/', priority: 0.4, changeFrequency: 'yearly' },
   { path: '/privacy/', priority: 0.3, changeFrequency: 'yearly' },
   { path: '/cookies/', priority: 0.3, changeFrequency: 'yearly' },

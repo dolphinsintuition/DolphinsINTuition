@@ -21,6 +21,7 @@ const pages: Array<{ path: string; priority: number; changeFrequency: 'weekly' |
   { path: '/lab/dolphingemma-eval/', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/research/dolphingemma/', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/research/signature-whistles/', priority: 0.8, changeFrequency: 'yearly' },
+  { path: '/lab/signature-whistle-benchmark/', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/research/diana-reiss/', priority: 0.5, changeFrequency: 'yearly' },
   { path: '/lab/why-not-translation/', priority: 0.7, changeFrequency: 'yearly' },
   { path: '/contact/', priority: 0.4, changeFrequency: 'yearly' },

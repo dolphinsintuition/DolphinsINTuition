@@ -9,6 +9,7 @@ import { readConsent, trackEvent } from '../lib/consent'
 // The button stays disabled until this script is running, so the browser cannot submit the form by
 // itself. method="post" keeps the address out of the page URL if that ever changes.
 const KIT_FORM_ID = 'kit_9747205'
+const KIT_FORM_ACTION = 'https://app.kit.com/forms/9747205/subscriptions'
 const THANKS_PAGE = '/newsletter/thanks/'
 const GENERIC_ERROR = 'Something went wrong. Please try again.'
 
@@ -54,6 +55,37 @@ export default function NewsletterForm({ className = '' }) {
     setTimeout(go, 800)
   }
 
+  // Fallback while KIT_API_KEY is not set on the Pages project: /api/subscribe answers 503.
+  // Post directly to the public Kit form the site used before #28, so signup keeps working.
+  function submitToKit(email) {
+    let gone = false
+    const go = () => {
+      if (gone) return
+      gone = true
+      const form = document.createElement('form')
+      form.method = 'post'
+      form.action = KIT_FORM_ACTION
+      form.style.display = 'none'
+      const input = document.createElement('input')
+      input.type = 'email'
+      input.name = 'email_address'
+      input.value = email
+      form.appendChild(input)
+      document.body.appendChild(form)
+      form.submit()
+    }
+
+    if (!readConsent()?.analytics) return go()
+
+    trackEvent('generate_lead', {
+      method: 'newsletter',
+      form_id: KIT_FORM_ID,
+      event_callback: go,
+    })
+
+    setTimeout(go, 800)
+  }
+
   async function handleSubmit(event) {
     event.preventDefault()
     if (submitting.current) return
@@ -77,6 +109,7 @@ export default function NewsletterForm({ className = '' }) {
       })
       const result = await res.json()
       if (res.ok && result.ok) return goToThanks()
+      if (res.status === 503) return submitToKit(String(fields.get('email_address') || ''))
       if (typeof result.error === 'string') message = result.error
     } catch {
       // Offline, timed out, or a reply that is not JSON: show the general message.

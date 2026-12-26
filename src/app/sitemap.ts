@@ -19,6 +19,7 @@ const pages: Array<{ path: string; priority: number; changeFrequency: 'weekly' |
   { path: '/lab/', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/lab/whisper/', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/lab/dolphingemma-eval/', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/lab/reproducibility/', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/research/dolphingemma/', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/research/signature-whistles/', priority: 0.8, changeFrequency: 'yearly' },
   { path: '/lab/signature-whistle-benchmark/', priority: 0.8, changeFrequency: 'monthly' },

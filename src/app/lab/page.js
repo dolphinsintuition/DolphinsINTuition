@@ -119,7 +119,10 @@ export default function LabPage() {
             <li>
               <strong className="text-white/80">No translation claims.</strong> A model can
               learn structure without recovering meaning, and we do not describe output as
-              a translation.
+              a translation.{' '}
+              <Link className="link" href="/lab/why-not-translation/">
+                Why that word matters →
+              </Link>
             </li>
             <li>
               <strong className="text-white/80">Every claim carries a number</strong> — or

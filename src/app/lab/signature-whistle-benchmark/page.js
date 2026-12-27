@@ -3,7 +3,7 @@ import Link from 'next/link'
 export const metadata = {
   title: 'A signature whistle identity benchmark — the design',
   description:
-    'Give a model a dolphin whistle and ask which individual produced it. The answer is independently known, so this is the first benchmark dolphin audio actually permits. The protocol, the splits, the metrics and the traps.',
+    'Give a model a dolphin whistle and ask which signature-whistle type it is. OpenWhistle (2026) supplies a public, labelled dataset. The protocol, the splits, the metrics and the traps.',
   alternates: { canonical: 'https://dolphinsintuition.com/lab/signature-whistle-benchmark/' },
 }
 
@@ -20,7 +20,7 @@ const jsonLd = {
     url: 'https://dolphinsintuition.com',
   },
   mainEntityOfPage: 'https://dolphinsintuition.com/lab/signature-whistle-benchmark/',
-  dateModified: '2026-12-26',
+  dateModified: '2026-12-28',
 }
 
 export default function SignatureWhistleBenchmarkPage() {
@@ -38,10 +38,9 @@ export default function SignatureWhistleBenchmarkPage() {
           A signature whistle identity benchmark — the design
         </h1>
         <p className="text-white/50 leading-relaxed mb-10">
-          Give a model a dolphin whistle and ask which individual produced it. The answer
-          is independently known, which makes this the first benchmark dolphin audio
-          actually permits. Design only — it has not been run. Last reviewed 26 December
-          2026.
+          Give a model a dolphin whistle and ask which signature-whistle type it is.
+          OpenWhistle (2026) supplies a public, labelled dataset. Design note — no result
+          is claimed on this page. Last reviewed 28 December 2026.
         </p>
 
         <Section title="The task">
@@ -71,8 +70,9 @@ export default function SignatureWhistleBenchmarkPage() {
         <Section title="Why this one first">
           <ul className="list">
             <li>
-              <strong className="text-white/80">The answer is known independently</strong>{' '}
-              of any model. No label scheme to argue over.
+              <strong className="text-white/80">The class is a named signature-whistle type.</strong>{' '}
+              It is a reproducible class label, but not an independently observed producer
+              identity — report it as whistle-type classification.
             </li>
             <li>
               <strong className="text-white/80">It is a gate.</strong> A model that cannot
@@ -95,8 +95,21 @@ export default function SignatureWhistleBenchmarkPage() {
             <li>Licence to redistribute the audio — otherwise there is no benchmark.</li>
           </ul>
           <p>
-            We do not yet have this dataset. It is the binding constraint on the whole
-            project, not a detail. If you hold recordings you can share,{' '}
+            <strong className="text-white/80">Update — 28 December 2026:</strong> a public,
+            labelled candidate dataset now exists:{' '}
+            <a
+              className="link"
+              href="https://huggingface.co/datasets/dolphinteam/OpenWhistle-Classification-Finetuning"
+            >
+              OpenWhistle Classification
+            </a>{' '}
+            (Mustun, Semenzin et al., 2026; 8,354 clips unbalanced / 3,000 balanced; 44.1
+            kHz WAV; CC-BY-4.0; a recording-session field). Its signature-whistle classes
+            are named after individuals, but a class is a signature-whistle type — not an
+            independently verified record of which dolphin produced that clip. Use the
+            official recording-session splits, do not mix the balanced and unbalanced
+            configs, and report it as whistle-type classification. If you hold other
+            recordings you can still{' '}
             <Link className="link" href="/contact/">
               get in touch
             </Link>
@@ -167,9 +180,11 @@ export default function SignatureWhistleBenchmarkPage() {
 
         <Section title="Status">
           <p>
-            <strong className="text-white/80">Designed, not run.</strong> There is no
-            labelled, redistributable dataset yet. The scoring script is trivial; the data
-            is the work.
+            <strong className="text-white/80">Data available; no result claimed.</strong>{' '}
+            The public OpenWhistle Classification dataset is available under CC-BY-4.0
+            (see above). This page remains a design note; no benchmark result is claimed
+            here. The recording-session split and an identity hold-out still need to be
+            fixed before a result can be reported.
           </p>
         </Section>
 

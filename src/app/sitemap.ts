@@ -13,6 +13,7 @@ const pages: Array<{ path: string; priority: number; changeFrequency: 'weekly' |
   { path: '/demo/', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/mission/', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/about/', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/about/editorial/', priority: 0.5, changeFrequency: 'yearly' },
   { path: '/blog/', priority: 0.7, changeFrequency: 'weekly' },
   { path: '/newsletter/', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/log/', priority: 0.5, changeFrequency: 'monthly' },

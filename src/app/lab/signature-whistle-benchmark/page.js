@@ -115,6 +115,16 @@ export default function SignatureWhistleBenchmarkPage() {
             </Link>
             .
           </p>
+
+          <p>
+            <strong className="text-white/80">Configuration note (verified 28 December 2026
+            on the dataset card):</strong> the balanced config has five named
+            signature-whistle classes (Luna, Nana, Neo, Nikita, Yosefa) plus NSW_1 — 6
+            classes, 2,100 / 450 / 450 clips. The unbalanced config has seven (adds Dana and
+            Shy) plus NSW_1–3 — 10 classes, 5,848 / 1,253 / 1,253 = 8,354 clips. The
+            abstract’s “five individuals” is the balanced config; the two counts are not a
+            contradiction.
+          </p>
         </Section>
 
         <Section title="The splits — where such a benchmark is usually lost">

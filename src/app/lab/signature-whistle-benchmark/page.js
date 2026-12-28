@@ -196,6 +196,14 @@ export default function SignatureWhistleBenchmarkPage() {
             here. The recording-session split and an identity hold-out still need to be
             fixed before a result can be reported.
           </p>
+          <p>
+            Read our{' '}
+            <Link className="link" href="/lab/signature-whistle-benchmark/replication/">
+              OpenWhistle replication note
+            </Link>
+            : a balanced-only positive result that did not replicate on the other two
+            official tasks.
+          </p>
         </Section>
 
         <p className="text-white/35 text-sm leading-relaxed mt-12">

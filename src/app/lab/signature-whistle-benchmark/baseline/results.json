@@ -1,0 +1,379 @@
+{
+  "config": "unbalanced",
+  "source": "dolphinteam/OpenWhistle-Classification-Finetuning (CC-BY-4.0)",
+  "labels_note": "Classes are signature-whistle TYPES, not independently verified producer identities.",
+  "splits_are": "official recording-session splits; sessions shared between splits = 0 (asserted)",
+  "features": [
+    "duration_s",
+    "log_duration",
+    "voiced_fraction",
+    "n_frames",
+    "log2_f0_median",
+    "log2_f0_mean",
+    "log2_f0_std",
+    "log2_f0_min",
+    "log2_f0_max",
+    "log2_f0_p10",
+    "log2_f0_p90",
+    "range_octaves",
+    "log2_f0_first",
+    "log2_f0_last",
+    "slope_octaves_per_s",
+    "mean_abs_step_octaves"
+  ],
+  "bootstrap": {
+    "unit": "recording session",
+    "replicates": 2000,
+    "seed": 13933
+  },
+  "split_counts": {
+    "train": 5848,
+    "validation": 1253,
+    "test": 1253
+  },
+  "closed_set": {
+    "n_train": 5848,
+    "n_test": 1253,
+    "sessions_train": 145,
+    "sessions_test": 62,
+    "majority": {
+      "class": "SW_Luna",
+      "accuracy": {
+        "estimate": 0.35115722266560256,
+        "ci95": [
+          0.2296687526974536,
+          0.4560891748003549
+        ]
+      },
+      "balanced_accuracy": {
+        "estimate": 0.1,
+        "ci95": [
+          0.1,
+          0.1111111111111111
+        ]
+      }
+    },
+    "logistic_regression": {
+      "accuracy": {
+        "estimate": 0.5810055865921788,
+        "ci95": [
+          0.5157067125894365,
+          0.6340167106119234
+        ]
+      },
+      "balanced_accuracy": {
+        "estimate": 0.26362924113959946,
+        "ci95": [
+          0.2323459768712303,
+          0.30950793324768483
+        ]
+      },
+      "per_class_recall": {
+        "NSW_3": {
+          "n": 7,
+          "recall": 0.14285714285714285
+        },
+        "NSW_2": {
+          "n": 4,
+          "recall": 0.0
+        },
+        "NSW_1": {
+          "n": 99,
+          "recall": 0.12121212121212122
+        },
+        "SW_Dana": {
+          "n": 50,
+          "recall": 0.04
+        },
+        "SW_Luna": {
+          "n": 440,
+          "recall": 0.8159090909090909
+        },
+        "SW_Nana": {
+          "n": 78,
+          "recall": 0.0
+        },
+        "SW_Neo": {
+          "n": 336,
+          "recall": 0.7708333333333334
+        },
+        "SW_Nikita": {
+          "n": 133,
+          "recall": 0.6390977443609023
+        },
+        "SW_Shy": {
+          "n": 12,
+          "recall": 0.0
+        },
+        "SW_Yosefa": {
+          "n": 94,
+          "recall": 0.10638297872340426
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "NSW_3",
+          "NSW_2",
+          "NSW_1",
+          "SW_Dana",
+          "SW_Luna",
+          "SW_Nana",
+          "SW_Neo",
+          "SW_Nikita",
+          "SW_Shy",
+          "SW_Yosefa"
+        ],
+        "counts": [
+          [
+            1,
+            0,
+            2,
+            0,
+            1,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            12,
+            0,
+            40,
+            0,
+            46,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            36,
+            0,
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            1,
+            359,
+            1,
+            47,
+            19,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            21,
+            0,
+            54,
+            2,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            12,
+            1,
+            54,
+            1,
+            259,
+            2,
+            0,
+            7
+          ],
+          [
+            0,
+            0,
+            2,
+            1,
+            37,
+            0,
+            5,
+            85,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            1,
+            0,
+            8,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            29,
+            0,
+            48,
+            4,
+            0,
+            10
+          ]
+        ]
+      },
+      "calibration_ece": 0.04432144369959038
+    },
+    "balanced_accuracy_gain_vs_majority": {
+      "estimate": 0.16362924113959945,
+      "ci95": [
+        0.1323459768712303,
+        0.20950793324768482
+      ]
+    }
+  },
+  "open_set": {
+    "design": "leave-one-individual-out; held-out SW type's test clips = unknown; threshold at 5% false-reject on known validation clips",
+    "frr_target": 0.05,
+    "folds": {
+      "SW_Dana": {
+        "held_out_class": "SW_Dana",
+        "n_unknown_test": 50,
+        "unknown_test_sessions": 20,
+        "n_known_test": 1203,
+        "threshold_maxprob": 0.32985940863821506,
+        "false_accept_rate_unknown": {
+          "estimate": 0.98,
+          "ci95": [
+            0.9473508771929824,
+            1.0
+          ]
+        },
+        "false_reject_rate_known": 0.04405652535328346,
+        "auroc_known_vs_unknown": 0.5467331670822942
+      },
+      "SW_Luna": {
+        "held_out_class": "SW_Luna",
+        "n_unknown_test": 440,
+        "unknown_test_sessions": 41,
+        "n_known_test": 813,
+        "threshold_maxprob": 0.30682068038396154,
+        "false_accept_rate_unknown": {
+          "estimate": 0.7886363636363637,
+          "ci95": [
+            0.7587043232115286,
+            0.8206948018528049
+          ]
+        },
+        "false_reject_rate_known": 0.03690036900369004,
+        "auroc_known_vs_unknown": 0.7482080957173208
+      },
+      "SW_Nana": {
+        "held_out_class": "SW_Nana",
+        "n_unknown_test": 78,
+        "unknown_test_sessions": 38,
+        "n_known_test": 1175,
+        "threshold_maxprob": 0.3475039128432776,
+        "false_accept_rate_unknown": {
+          "estimate": 0.9615384615384616,
+          "ci95": [
+            0.8933214285714286,
+            1.0
+          ]
+        },
+        "false_reject_rate_known": 0.05106382978723404,
+        "auroc_known_vs_unknown": 0.5494489907255865
+      },
+      "SW_Neo": {
+        "held_out_class": "SW_Neo",
+        "n_unknown_test": 336,
+        "unknown_test_sessions": 36,
+        "n_known_test": 917,
+        "threshold_maxprob": 0.3138099083703767,
+        "false_accept_rate_unknown": {
+          "estimate": 0.8630952380952381,
+          "ci95": [
+            0.8174115485730575,
+            0.8989659779997058
+          ]
+        },
+        "false_reject_rate_known": 0.05561613958560523,
+        "auroc_known_vs_unknown": 0.7517818195980682
+      },
+      "SW_Nikita": {
+        "held_out_class": "SW_Nikita",
+        "n_unknown_test": 133,
+        "unknown_test_sessions": 41,
+        "n_known_test": 1120,
+        "threshold_maxprob": 0.3263739375337364,
+        "false_accept_rate_unknown": {
+          "estimate": 0.9774436090225563,
+          "ci95": [
+            0.9513888888888888,
+            1.0
+          ]
+        },
+        "false_reject_rate_known": 0.045535714285714284,
+        "auroc_known_vs_unknown": 0.34890574650913
+      },
+      "SW_Shy": {
+        "held_out_class": "SW_Shy",
+        "n_unknown_test": 12,
+        "unknown_test_sessions": 8,
+        "n_known_test": 1241,
+        "threshold_maxprob": 0.32793055268094523,
+        "false_accept_rate_unknown": {
+          "estimate": 0.9166666666666666,
+          "ci95": [
+            0.7272727272727273,
+            1.0
+          ]
+        },
+        "false_reject_rate_known": 0.048348106365834004,
+        "auroc_known_vs_unknown": 0.5006715014773032
+      },
+      "SW_Yosefa": {
+        "held_out_class": "SW_Yosefa",
+        "n_unknown_test": 94,
+        "unknown_test_sessions": 29,
+        "n_known_test": 1159,
+        "threshold_maxprob": 0.36028106850732383,
+        "false_accept_rate_unknown": {
+          "estimate": 0.9148936170212766,
+          "ci95": [
+            0.8507462686567164,
+            0.9619047619047619
+          ]
+        },
+        "false_reject_rate_known": 0.03796376186367558,
+        "auroc_known_vs_unknown": 0.586575000458943
+      }
+    },
+    "mean_false_accept_rate_unknown": 0.9146105651400804,
+    "mean_auroc_known_vs_unknown": 0.5760463316526637
+  }
+}

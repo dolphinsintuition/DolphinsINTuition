@@ -204,6 +204,15 @@ export default function SignatureWhistleBenchmarkPage() {
             : a balanced-only positive result that did not replicate on the other two
             official tasks.
           </p>
+          <p>
+            <strong className="text-white/80">First baseline numbers (28 December 2026):</strong>{' '}
+            <Link className="link" href="/lab/signature-whistle-benchmark/baseline/">
+              majority and logistic-regression baselines, and a leave-one-individual-out
+              open-set arm
+            </Link>
+            . The open-set arm fails; the closed-set model beats the majority class on
+            balanced accuracy. Labels are whistle types, not verified producer identities.
+          </p>
         </Section>
 
         <p className="text-white/35 text-sm leading-relaxed mt-12">

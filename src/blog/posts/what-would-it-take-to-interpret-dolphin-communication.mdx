@@ -1,0 +1,59 @@
+---
+title: "What would it take to interpret dolphin communication?"
+date: "2026-12-28"
+author: "DolphinsIntuition"
+excerpt: "We can now name a signature whistle type at 85.5% accuracy on a public benchmark. That is classification, not interpretation. Here is the difference — and what would have to be true to close it."
+tags: ["bioacoustics", "dolphin-communication", "research", "machine-learning"]
+---
+
+We can now tell a signature-whistle type apart on a public benchmark at **85.5% accuracy**. It is the strongest result we have had. It is also, on its own, not interpretation.
+
+The gap between those two sentences is the subject of this post.
+
+## What we actually built
+
+The OpenWhistle dataset contains roughly 180,000 whistles from a pod of five bottlenose dolphins at Dolphin Reef, Eilat, recorded over five years. An expert-labelled subset of 8,354 whistles has 7 signature-whistle types and 3 non-signature types; a balanced six-class benchmark uses 3,000 clips (2,100 train / 450 validation / 450 test).
+
+We took the publicly released OpenWhistle wav2vec2 encoder, froze it, pooled its features, and trained a simple logistic-regression probe. On the official, session-disjoint test split:
+
+- **85.56% accuracy / 85.52% macro F1** on the balanced six-class benchmark (chance 16.7%).
+- 62.48% macro F1 on the ten-class unbalanced benchmark.
+- 80.71% mean average precision on detection: seven whistle types in 0.5-second windows, plus background.
+
+On the balanced benchmark, that is essentially level with the best fully fine-tuned result in the OpenWhistle paper (85.55), using a frozen encoder. We also tried the newer ESP-AVES2 BEATs model — 54.3% macro F1, not competitive — and a contour-matching pilot (AUC 0.920 on 228 matched whistles). The code and numbers are in our [signature-whistle benchmark write-up](/lab/signature-whistle-benchmark/).
+
+We are pleased with this. But look at what the label means. It is a **signature-whistle type** — not a verified producer, not a message, not a translation. Signature whistles are learned, individually distinctive calls; the literature supports an identity/contact function. A classifier that identifies the type is a first step, not a statement about what the whistle says.
+
+## Three different questions
+
+It helps to separate three questions that are often treated as one.
+
+1. **Classification — what kind of sound is this?** We are here. The model assigns a whistle contour to one of a known set of types. This is measurable, reproducible, benchmarkable. No claim about meaning is involved.
+2. **Function — what is the whistle doing here?** Does this type tend to appear at reunion, from mother to calf, during feeding, by a caller addressing a particular individual? This needs **context**: who is present, who called, what happened before and after, who responded. Context labels are mostly absent from public datasets. Function requires much more than a larger classifier.
+3. **Language — what is the full message?** Word-like meanings, grammar, compositionality, intention. None of this is established for dolphins. It may never be fully accessible to us. “Interpretation” at this level is a research programme, not a product.
+
+Most claims that sound like “we translated dolphin” jump from level 1 straight to level 3. We will not.
+
+## What would have to be true
+
+To move from type to function we would need three things that a model alone cannot give us.
+
+- **Data with context.** A corpus linking whistle instances to behaviour, individual identity, group composition, and preceding/following events. A few hundred labelled examples across at least two contexts and several individuals would be a serious start.
+- **A causal test.** Playback or an interactive exchange: play a whistle and see whether the predicted response follows. If listeners change what they do based on the signal, that is evidence of content; correlation with context is only a hint.
+- **Generality.** The result has to hold across individuals, sessions and sites. Our species classifier gave a sharp warning about this: a model that looked strong inside one dataset fell to chance on a new site.
+
+None of this is impossible. It is simply not a problem that a bigger model or more GPUs solves by itself.
+
+## What we are doing next
+
+Our next milestone is deliberately narrow: **a classifier that survives on real new data, and a context dataset that lets us ask what the whistle is doing.**
+
+We are keeping the signature-whistle line going in public — benchmark, code and error analysis — and we are looking for a partner with context-rich, individually identified recordings. The first thing we would ask is for a small, existing subset, not new animal work: audio (ideally video), individual IDs, and a little behavioural context. A data-use agreement comes first.
+
+If you work with such data, our contact page is [here](/contact/). The formal address is info@dolphinsintuition.com.
+
+## What we will not claim
+
+We will not call any of this “translation”. We will not claim that a model that names a signature-whistle type has understood the dolphin. And we will not give a date for “interpreting dolphin language”: there is no credible date, because we do not yet know that dolphin communication has a language-like system to decode.
+
+What is real is the stepwise work: identify the signal, link it to behaviour, test whether it is informative, then test whether it is a message. That is slower than a headline. It is also the only route that would survive contact with the evidence.

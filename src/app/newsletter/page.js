@@ -21,6 +21,18 @@ export default function Newsletter() {
       <div className="w-full max-w-md">
         <NewsletterForm />
       </div>
+      <p className="text-white/40 text-sm leading-relaxed mt-8 max-w-xl">
+        Full posts and evaluations stay on this site. For the short email edition,{' '}
+        <a
+          href="https://dolphinsintuition.substack.com/"
+          target="_blank"
+          rel="noopener"
+          className="link"
+        >
+          read Dolphins Intuition on Substack
+        </a>
+        . Substack keeps its own subscriber list.
+      </p>
     </section>
   )
 }

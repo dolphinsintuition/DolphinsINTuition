@@ -16,6 +16,7 @@ export default function Footer() {
           <a href="https://x.com/DolphinsIntuition" target="_blank" rel="noopener" className="hover:text-teal-bio transition-colors">X</a>
           <a href="https://www.youtube.com/@DolphinsIntuition" target="_blank" rel="noopener" className="hover:text-teal-bio transition-colors">YouTube</a>
           <Link href="/blog/" className="hover:text-teal-bio transition-colors">Blog</Link>
+          <Link href="/videos/" className="hover:text-teal-bio transition-colors">Videos</Link>
           <Link href="/privacy/" className="hover:text-teal-bio transition-colors">Privacy</Link>
           <Link href="/cookies/" className="hover:text-teal-bio transition-colors">Cookies</Link>
           <CookieSettingsLink className="hover:text-teal-bio transition-colors" />

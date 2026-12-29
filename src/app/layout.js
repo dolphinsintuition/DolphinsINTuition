@@ -80,7 +80,7 @@ const jsonLdOrganization = {
   '@type': 'Organization',
   name: 'Dolphins Intuition',
   url: 'https://dolphinsintuition.com',
-  logo: 'https://dolphinsintuition.com/logo.png',
+  logo: 'https://dolphinsintuition.com/brand/logo-substack-square.png',
   description:
     'An independent project tracking cetacean communication research, including AI models like DolphinGemma.',
   foundingDate: '2025',
@@ -89,6 +89,7 @@ const jsonLdOrganization = {
     name: 'Chris Ransford',
   },
   sameAs: [
+    'https://dolphinsintuition.substack.com/',
     'https://x.com/DolphinsIntuition',
     'https://linkedin.com/company/dolphins-intuition',
     'https://www.youtube.com/@DolphinsIntuition',

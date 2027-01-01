@@ -19,7 +19,7 @@ export default function PrivacyPage() {
         </h1>
         <p className="text-white/50 leading-relaxed mb-10">
           This page explains what this website collects, why, and how to change your mind.
-          It is written to be read, not to hide behind. Last updated 29 November 2026.
+          It is written to be read, not to hide behind. Last updated 2 January 2027.
         </p>
 
         <Section title="Who is responsible">
@@ -36,23 +36,33 @@ export default function PrivacyPage() {
         <Section title="What we collect">
           <h3 className="subhead">Analytics — only with your consent</h3>
           <p>
-            If you accept analytics, Google Analytics 4 records page views and basic
-            interaction data: the page you visited, the address of the page that referred
-            you, an approximate location derived from your IP address, and general device
-            and browser information. Google Analytics uses the cookies listed on the{' '}
+            If you accept analytics, two tools run. Google Analytics 4 records page views
+            and basic interaction data: the page you visited, the address of the page that
+            referred you, an approximate location derived from your IP address, and general
+            device and browser information. Microsoft Clarity records how pages are used —
+            the pages you view, clicks and taps, scrolling and mouse movement, approximate
+            location and device and browser details — and produces heatmaps and session
+            replays. Clarity is configured not to use advertising storage. Both use the
+            cookies listed on the{' '}
             <a className="link" href="/cookies/">
               cookie page
             </a>
-            . We use this to see which parts of the site are read. We do not use it for
-            advertising, and we do not build individual profiles.
+            . We use this to see which parts of the site are read and where readers get
+            stuck. We do not use it for advertising, and we do not build individual
+            profiles.
           </p>
           <p>
-            If you reject analytics, the tag still loads in cookieless mode: Google
-            Analytics receives a page-view ping with no cookies and no persistent
-            identifier. Nothing is stored on your device. You can withdraw a previous
-            acceptance at any time — use{' '}
-            <CookieSettingsLink className="link" /> in the footer, or clear the site data
-            in your browser.
+            If you reject analytics, the Google Analytics tag still loads in cookieless
+            mode: Google Analytics receives a page-view ping with no cookies and no
+            persistent identifier. Microsoft Clarity is not loaded at all. Nothing is
+            stored on your device. You can withdraw a previous acceptance at any time —
+            use <CookieSettingsLink className="link" /> in the footer, or clear the site
+            data in your browser.
+          </p>
+          <p>
+            Separately, Cloudflare Web Analytics runs on every visit without cookies or any
+            storage on your device. It counts page views and referrers in aggregate so we
+            can see that the site is being read; it does not identify you.
           </p>
 
           <h3 className="subhead">The newsletter — what you type</h3>
@@ -105,11 +115,12 @@ export default function PrivacyPage() {
 
         <Section title="Who else is involved">
           <p>
-            We use a small number of processors: Google (Analytics), Supabase (newsletter list),
-            Hugging Face (speech transcription), and Cloudflare (hosting). Each processes
-            data under its own terms and only for the purposes above. Some of them are in
-            the United States; transfers rely on the UK/EU standard contractual clauses or
-            an equivalent safeguard.
+            We use a small number of processors: Google (Analytics), Microsoft (Clarity),
+            Supabase (newsletter list), Hugging Face (speech transcription), and Cloudflare
+            (hosting and cookieless Web Analytics). Each processes data under its own terms
+            and only for the purposes above. Some of them are in the United States;
+            transfers rely on the UK/EU standard contractual clauses or an equivalent
+            safeguard.
           </p>
           <p>
             We do not sell personal data, and we do not share it for advertising.
@@ -118,7 +129,7 @@ export default function PrivacyPage() {
 
         <Section title="How long we keep it">
           <ul className="list">
-            <li>Analytics: the retention period set in our GA4 property, at most 14 months.</li>
+            <li>Analytics: GA4 as set in our property, at most 14 months; Clarity recordings and heatmaps follow the retention setting in our Clarity project.</li>
             <li>
               Newsletter: until you ask to be removed, plus a short suppression record so we do not
               email you again by mistake.

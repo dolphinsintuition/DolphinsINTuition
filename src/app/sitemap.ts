@@ -14,6 +14,7 @@ const pages: Array<{ path: string; priority: number; changeFrequency: 'weekly' |
   { path: '/mission/', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/about/', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/about/editorial/', priority: 0.5, changeFrequency: 'yearly' },
+  { path: '/about/brief/', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/blog/', priority: 0.7, changeFrequency: 'weekly' },
   { path: '/newsletter/', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/log/', priority: 0.5, changeFrequency: 'monthly' },

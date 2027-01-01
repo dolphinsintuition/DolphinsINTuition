@@ -49,6 +49,22 @@ export default function About() {
         </div>
 
         <div className="border-l-2 border-teal-bio/30 pl-6 mt-10">
+          <h2 className="font-display text-xl font-semibold text-white mb-2">
+            What we are looking for
+          </h2>
+          <p className="text-white/50 leading-relaxed">
+            A 15-minute conversation with researchers about what a signature-whistle test
+            would need to do to be useful; dolphin recordings you can share, ideally with
+            caller identity from photo-ID independent of whistle type and immediate
+            behavioural context; and criticism from ML builders of our benchmark design.
+            We are not asking for money.{' '}
+            <Link className="link" href="/about/brief/">
+              Read the one-page brief →
+            </Link>
+          </p>
+        </div>
+
+        <div className="border-l-2 border-teal-bio/30 pl-6 mt-10">
           <h2 className="font-display text-xl font-semibold text-white mb-2">Who makes this</h2>
           <p className="text-white/50 leading-relaxed">
             <strong className="text-white/80">Chris Ransford</strong> — founder, Dolphins

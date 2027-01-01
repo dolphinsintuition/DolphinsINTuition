@@ -38,6 +38,12 @@ const entries = [
     body: 'After the licence removal the log said six files, but the evaluation page — written earlier — still said seven, still listed the removed SoundBible click clip, and still carried its “Mwah!” result. Corrected: the page now covers six recordings, all counts are out of six (3 “you”, 2 “Thank you.”, 1 “All right.”), the click row and its explanation are gone, and the log text that still said seven files now says six.',
     link: { href: '/lab/whisper/', label: 'The corrected evaluation' },
   },
+  {
+    date: '1 January 2027',
+    title: 'The balanced mean+std result was worded as a gain',
+    body: 'The replication note called the balanced mean+std difference “Improved” and the explainer called it a “gain”. A paired test on the same 450 test clips found the difference from mean pooling not statistically distinguishable from zero (accuracy Δ +0.67 pp, paired-bootstrap 95% CI −1.33 to +2.67; macro F1 Δ +0.90 pp, CI −1.15 to +2.99; exact McNemar p = 0.664). The numbers are unchanged; both pages now say so.',
+    link: { href: '/lab/signature-whistle-benchmark/replication/', label: 'The corrected replication note' },
+  },
 ]
 
 export default function CorrectionsPage() {
@@ -52,8 +58,8 @@ export default function CorrectionsPage() {
         </h1>
         <p className="text-white/50 leading-relaxed mb-10">
           A lab that never corrects is not measuring. Every claim this project has had
-          to change is recorded here, with the date and the reason. Last reviewed 26
-          December 2026.
+          to change is recorded here, with the date and the reason. Last reviewed 1
+          January 2027.
         </p>
 
         <div className="space-y-8">

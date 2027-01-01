@@ -16,11 +16,11 @@ The OpenWhistle dataset contains roughly 180,000 whistles from a pod of five bot
 
 We took the publicly released OpenWhistle wav2vec2 encoder, froze it, pooled its features, and trained a simple logistic-regression probe. On the official, session-disjoint test splits, our headline balanced result used mean+std pooling; the other two rows are mean-pool baselines, shown for context:
 
-- **85.56% accuracy / 85.52% macro F1** on the balanced six-class benchmark (chance 16.7%; mean-pool baseline: 84.89% / 84.62%).
+- **85.56% accuracy / 85.52% macro F1** on the balanced six-class benchmark (chance 16.7%; mean-pool baseline: 84.89% / 84.62%). A paired test on the same 450 test clips finds the difference from mean pooling not statistically distinguishable from zero (paired-bootstrap 95% CI −1.33 to +2.67 accuracy points; exact McNemar p = 0.664).
 - 62.48% macro F1 on the ten-class unbalanced benchmark (mean-pool baseline; the mean+std variant scored 62.11%).
 - 80.71% mean average precision on detection: seven whistle types in 0.5-second windows, plus background (mean-pool baseline; mean+std was 82.24% per-label, but 78.32% at shared C=0.1).
 
-The balanced mean+std gain did not broadly replicate: see the [null-first replication note](/lab/signature-whistle-benchmark/replication/).
+The mean+std change did not broadly replicate: see the [null-first replication note](/lab/signature-whistle-benchmark/replication/).
 
 On the balanced benchmark, that is essentially level with the best fully fine-tuned result in the OpenWhistle paper (85.55), using a frozen encoder. We also tried the newer ESP-AVES2 BEATs model — 54.3% macro F1, not competitive — and a contour-matching pilot (AUC 0.920 on 228 matched whistles). The code and numbers are in our [signature-whistle benchmark write-up](/lab/signature-whistle-benchmark/).
 

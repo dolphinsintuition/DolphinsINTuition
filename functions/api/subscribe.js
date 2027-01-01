@@ -10,6 +10,8 @@
 const KIT_API = 'https://api.kit.com/v4'
 const KIT_FORM_ID = '9747205'
 const KIT_TIMEOUT_MS = 10000
+// Public address of our Supabase project. The NEXT_PUBLIC_SUPABASE_URL set on Pages does not resolve.
+const SUPABASE_URL = 'https://nxfjoqoilmfljlmtjdde.supabase.co'
 const MIN_FILL_MS = 2000
 const MAX_BODY_CHARS = 2000
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -31,11 +33,10 @@ const fail = (status, error) => reply(status, { ok: false, error })
 // always rejects, so nothing is ever written. Postgres checks insert rights and row security first:
 // "23502" (not-null violation) therefore means a real signup would be accepted.
 async function supabaseInsertCheck(env) {
-  const url = env.NEXT_PUBLIC_SUPABASE_URL
   const key = env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  if (!url || !key) return 'not set'
+  if (!key) return 'not set'
   try {
-    const res = await fetch(`${url}/rest/v1/newsletter_subscribers`, {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/newsletter_subscribers`, {
       method: 'POST',
       headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
       body: JSON.stringify({ id: null, email: null }),

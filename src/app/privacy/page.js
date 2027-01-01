@@ -19,7 +19,7 @@ export default function PrivacyPage() {
         </h1>
         <p className="text-white/50 leading-relaxed mb-10">
           This page explains what this website collects, why, and how to change your mind.
-          It is written to be read, not to hide behind. Last updated 29 November 2026.
+          It is written to be read, not to hide behind. Last updated 2 January 2027.
         </p>
 
         <Section title="Who is responsible">
@@ -47,9 +47,9 @@ export default function PrivacyPage() {
             advertising, and we do not build individual profiles.
           </p>
           <p>
-            If you reject analytics, the tag still loads in cookieless mode: Google
-            Analytics receives a page-view ping with no cookies and no persistent
-            identifier. Nothing is stored on your device. You can withdraw a previous
+            Until you choose, and if you reject analytics, the tag still loads in cookieless mode:
+            Google Analytics receives a page-view ping with no cookies and no persistent identifier.
+            No analytics cookies are stored on your device. You can withdraw a previous
             acceptance at any time — use{' '}
             <CookieSettingsLink className="link" /> in the footer, or clear the site data
             in your browser.
@@ -58,8 +58,8 @@ export default function PrivacyPage() {
           <h3 className="subhead">The newsletter — what you type</h3>
           <p>
             The signup form sends your email address to our website, which passes it to
-            Kit (ConvertKit), our email provider. Kit runs the confirmation step and
-            stores the subscription.
+            Kit (ConvertKit), our email provider. Kit stores your address
+            when you submit the form, marked as unconfirmed, and runs the confirmation step.
             We receive your email address and, if you confirm, the fact that you
             subscribed. We use it only to send the newsletter; every issue has an
             unsubscribe link. We do not sell or rent the list.
@@ -71,6 +71,14 @@ export default function PrivacyPage() {
             inference API to be transcribed by an open speech model. The file is used for
             that request and is not stored by us. Do not upload recordings you do not have
             the right to share, or anything private that happens to contain speech.
+          </p>
+
+          <h3 className="subhead">Fonts and video thumbnails</h3>
+          <p>
+            Pages load their fonts from Google Fonts and Fontshare, and the Videos page loads
+            thumbnail images from YouTube. Your browser requests these files directly from those
+            services, so they receive your IP address and standard request data. This happens
+            whether or not you accept analytics.
           </p>
 
           <h3 className="subhead">Server logs</h3>

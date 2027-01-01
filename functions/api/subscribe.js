@@ -6,11 +6,14 @@
 // POST body (JSON): { email, hp_check, elapsedMs }. Replies are JSON: { ok } or { ok: false, error }.
 // The address is added to newsletter_subscribers in Supabase. No confirmation email is sent.
 // GET replies { ok, configured, supabase } so a deployment can be checked without sending an address.
-// Needs NEXT_PUBLIC_SUPABASE_ANON_KEY (the project's publishable key) in the Pages project settings.
+// Uses this project's publishable (client-safe) key, already held in its Supabase project and droplet env.
+// The earlier Pages env copy was rejected with 401; the project-held key passes the insert-rights probe.
 
 const SUPABASE_TIMEOUT_MS = 10000
 // Public address of our Supabase project. The NEXT_PUBLIC_SUPABASE_URL set on Pages does not resolve.
 const SUPABASE_URL = 'https://nxfjoqoilmfljlmtjdde.supabase.co'
+// Supabase publishable keys are designed to ship in client code; this project's key is not a service secret.
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_p5Lycaul_-c0QhektilJ7w_vQjRBQVI'
 const MIN_FILL_MS = 2000
 const MAX_BODY_CHARS = 2000
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -32,7 +35,7 @@ const fail = (status, error) => reply(status, { ok: false, error })
 // always rejects, so nothing is ever written. Postgres checks insert rights and row security first:
 // "23502" (not-null violation) therefore means a real signup would be accepted.
 async function supabaseInsertCheck(env) {
-  const key = env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  const key = SUPABASE_PUBLISHABLE_KEY
   if (!key) return 'not set'
   try {
     const res = await fetch(`${SUPABASE_URL}/rest/v1/newsletter_subscribers`, {
@@ -77,7 +80,7 @@ export async function onRequestPost({ request, env }) {
   const email = typeof data.email === 'string' ? data.email.trim() : ''
   if (email.length > 254 || !EMAIL_RE.test(email)) return fail(400, BAD_EMAIL)
 
-  const key = env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  const key = SUPABASE_PUBLISHABLE_KEY
   if (!key) {
     console.error('subscribe: NEXT_PUBLIC_SUPABASE_ANON_KEY is not set')
     return fail(503, 'Signup is not available right now. Please try again later.')

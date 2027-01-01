@@ -27,8 +27,29 @@ const reply = (status, body) =>
 
 const fail = (status, error) => reply(status, { ok: false, error })
 
-export function onRequestGet({ env }) {
-  return reply(200, { ok: true, configured: Boolean(env.KIT_API_KEY) })
+// DIC-14234: can this deployment add a row to Supabase? Asks with id: null, which the primary key
+// always rejects, so nothing is ever written. Postgres checks insert rights and row security first:
+// "23502" (not-null violation) therefore means a real signup would be accepted.
+async function supabaseInsertCheck(env) {
+  const url = env.NEXT_PUBLIC_SUPABASE_URL
+  const key = env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  if (!url || !key) return 'not set'
+  try {
+    const res = await fetch(`${url}/rest/v1/newsletter_subscribers`, {
+      method: 'POST',
+      headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({ id: null, email: null }),
+      signal: AbortSignal.timeout(KIT_TIMEOUT_MS),
+    })
+    const body = await res.json().catch(() => ({}))
+    return `${res.status} ${body.code || ''}`.trim()
+  } catch (error) {
+    return error.name
+  }
+}
+
+export async function onRequestGet({ env }) {
+  return reply(200, { ok: true, configured: Boolean(env.KIT_API_KEY), supabase: await supabaseInsertCheck(env) })
 }
 
 export async function onRequestPost({ request, env }) {

@@ -87,8 +87,9 @@ export default function ConsentBanner() {
     >
       <p className="font-display text-white text-base mb-2">Analytics cookies</p>
       <p className="leading-relaxed mb-4">
-        We use Google Analytics to understand which pages are useful. It sets cookies
-        only if you accept. Rejecting is free and does not limit the site.{' '}
+        We use Google Analytics and Microsoft Clarity to understand which pages are useful
+        and where readers get stuck. They set cookies only if you accept. Clarity loads
+        only if you accept; rejecting is free and does not limit the site.{' '}
         <a href="/cookies/" className="text-teal-bio underline underline-offset-2">
           Cookie policy
         </a>

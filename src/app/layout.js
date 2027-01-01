@@ -3,6 +3,7 @@ import Nav from '../components/Nav'
 import Footer from '../components/Footer'
 import ConsentBanner from '../components/ConsentBanner'
 import ChannelClickTracker from '../components/ChannelClickTracker'
+import ClarityAnalytics from '../components/ClarityAnalytics'
 import Script from 'next/script'
 import { CONSENT_STORAGE_KEY } from '../lib/consent'
 
@@ -70,6 +71,12 @@ export const metadata = {
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID === 'off'
   ? ''
   : (process.env.NEXT_PUBLIC_GA_ID || 'G-MNB4PKHG79')
+
+// ─── Microsoft Clarity project id (public; see ClarityAnalytics.js) ─────────
+const CLARITY_ID =
+  process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID === 'off'
+    ? ''
+    : process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID || '102ecf1x8m1'
 
 // ─── Umami Analytics (Privacy-Friendly) ────────────────────────────────────────
 const UMAMI_WEBSITE_ID = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID || ''
@@ -232,6 +239,7 @@ export default function RootLayout({ children }) {
         {/* ── Preconnect for performance ── */}
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
+        {CLARITY_ID && <link rel="preconnect" href="https://www.clarity.ms" />}
         {UMAMI_WEBSITE_ID && (
           <link rel="preconnect" href="https://analytics.umami.is" />
         )}
@@ -244,6 +252,7 @@ export default function RootLayout({ children }) {
         <main className="flex-1">{children}</main>
         <Footer />
         <ConsentBanner />
+        <ClarityAnalytics />
         <ChannelClickTracker />
       </body>
     </html>

@@ -111,10 +111,8 @@ export default function CookiesPage() {
           </h2>
           <p>
             Submitting the newsletter form keeps you on this site, and the form sets no
-            cookies. If you follow a link in an email from Kit, our email provider, Kit
-            may set its own cookies on its pages. Those are covered by Kit&apos;s policy,
-            not this one. Nothing on
-            dolphinsintuition.com sets advertising or social-media cookies.
+            cookies. Nothing on dolphinsintuition.com sets advertising or social-media
+            cookies.
           </p>
         </section>
 

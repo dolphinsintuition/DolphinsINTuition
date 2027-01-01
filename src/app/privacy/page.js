@@ -57,12 +57,10 @@ export default function PrivacyPage() {
 
           <h3 className="subhead">The newsletter — what you type</h3>
           <p>
-            The signup form sends your email address to our website, which passes it to
-            Kit (ConvertKit), our email provider. Kit runs the confirmation step and
-            stores the subscription.
-            We receive your email address and, if you confirm, the fact that you
-            subscribed. We use it only to send the newsletter; every issue has an
-            unsubscribe link. We do not sell or rent the list.
+            The signup form sends your email address to our website, which stores it in our
+            database, hosted by Supabase. No confirmation email is sent. We use the address
+            only to send the newsletter, and we do not sell or rent the list. To be removed,
+            email us.
           </p>
 
           <h3 className="subhead">The demo — audio you upload</h3>
@@ -107,7 +105,7 @@ export default function PrivacyPage() {
 
         <Section title="Who else is involved">
           <p>
-            We use a small number of processors: Google (Analytics), Kit/ConvertKit (email),
+            We use a small number of processors: Google (Analytics), Supabase (newsletter list),
             Hugging Face (speech transcription), and Cloudflare (hosting). Each processes
             data under its own terms and only for the purposes above. Some of them are in
             the United States; transfers rely on the UK/EU standard contractual clauses or
@@ -122,7 +120,7 @@ export default function PrivacyPage() {
           <ul className="list">
             <li>Analytics: the retention period set in our GA4 property, at most 14 months.</li>
             <li>
-              Newsletter: until you unsubscribe, plus a short suppression record so we do not
+              Newsletter: until you ask to be removed, plus a short suppression record so we do not
               email you again by mistake.
             </li>
             <li>Demo uploads: not retained by us after the request completes.</li>

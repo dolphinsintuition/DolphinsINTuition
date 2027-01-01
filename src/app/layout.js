@@ -2,6 +2,7 @@ import './globals.css'
 import Nav from '../components/Nav'
 import Footer from '../components/Footer'
 import ConsentBanner from '../components/ConsentBanner'
+import ChannelClickTracker from '../components/ChannelClickTracker'
 import Script from 'next/script'
 import { CONSENT_STORAGE_KEY } from '../lib/consent'
 
@@ -243,6 +244,7 @@ export default function RootLayout({ children }) {
         <main className="flex-1">{children}</main>
         <Footer />
         <ConsentBanner />
+        <ChannelClickTracker />
       </body>
     </html>
   )

@@ -1,0 +1,68 @@
+name: Cloudflare Web Analytics
+
+# DIC-14239, Chris approved option A on 2 Jan 2027: switch Cloudflare Web Analytics back on as
+# a separate cookieless total-visitor count beside GA4. This workflow only manages the
+# account-level RUM site setting for dolphinsintuition.com. It never writes analytics numbers
+# into GA4 or the site repository.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "list (read-only) or enable (idempotent)"
+        type: choice
+        options: [list, enable]
+        default: list
+      host:
+        description: "Hostname for the RUM site"
+        type: string
+        default: dolphinsintuition.com
+
+permissions:
+  contents: read
+
+jobs:
+  rum:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Manage Cloudflare Web Analytics site
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ACTION: ${{ inputs.action }}
+          HOST: ${{ inputs.host }}
+        run: |
+          set -euo pipefail
+          if [ -z "$CF_TOKEN" ] || [ -z "$CF_ACCOUNT" ]; then
+            echo "Cloudflare secrets are not configured for this repository." >&2
+            exit 1
+          fi
+          API="https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/rum/site_info"
+          show_sites() {
+            jq '{success, result: [.result[]? | {id, host, auto_install, created}], errors: [.errors[]? | {code, message}]}'
+          }
+          echo "action=$ACTION host=$HOST"
+          LIST="$(curl -sS --fail-with-body -H "Authorization: Bearer $CF_TOKEN" "$API/list")"
+          echo "--- before"
+          printf '%s' "$LIST" | show_sites
+          if [ "$ACTION" = "list" ]; then
+            exit 0
+          fi
+          if [ "$ACTION" != "enable" ]; then
+            echo "Unsupported action: $ACTION" >&2
+            exit 1
+          fi
+          ID="$(printf '%s' "$LIST" | jq -r --arg h "$HOST" '.result[]? | select(.host==$h) | .id' | head -1)"
+          if [ -n "$ID" ]; then
+            echo "Site $HOST already exists (id $ID); setting auto_install=true."
+            curl -sS --fail-with-body -X PUT \
+              -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" \
+              --data '{"auto_install":true}' "$API/$ID" | show_sites
+          else
+            echo "Creating site $HOST with auto_install=true."
+            curl -sS --fail-with-body -X POST \
+              -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" \
+              --data "$(jq -nc --arg h "$HOST" '{host:$h,auto_install:true}')" "$API" | show_sites
+          fi
+          echo "--- after"
+          curl -sS --fail-with-body -H "Authorization: Bearer $CF_TOKEN" "$API/list" | show_sites

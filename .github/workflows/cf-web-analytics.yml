@@ -1,76 +1,41 @@
-name: Cloudflare Web Analytics
+name: Cloudflare Web Analytics verification
 
-# DIC-14239, Chris approved option A on 2 Jan 2027: switch Cloudflare Web Analytics back on as
-# a separate cookieless total-visitor count beside GA4. This workflow only manages the
-# account-level RUM site setting for dolphinsintuition.com. It never writes analytics numbers
-# into GA4 or the site repository.
+# DIC-14239 / DIC-14302. Chris approved option A on 2 Jan 2027: Cloudflare Web Analytics is ON
+# as a separate cookieless total-visitor count beside GA4. The live switch and consent/privacy
+# copy live in the site/Cloudflare account, not here. This read-only workflow inspects the Pages
+# project configuration and checks that the public homepage serves Cloudflare's injected beacon.
+# It cannot enable, disable or edit analytics settings and never writes analytics numbers.
 on:
   workflow_dispatch:
-    inputs:
-      action:
-        description: "list (read-only) or enable (idempotent)"
-        type: choice
-        options: [list, enable, inspect]
-        default: list
-      host:
-        description: "Hostname for the RUM site"
-        type: string
-        default: dolphinsintuition.com
 
 permissions:
   contents: read
 
 jobs:
-  rum:
+  inspect:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Manage Cloudflare Web Analytics site
+      - name: Inspect Pages project and live beacon
         env:
-          CF_TOKEN: ${{ secrets.CF_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
           PAGES_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          ACTION: ${{ inputs.action }}
-          HOST: ${{ inputs.host }}
         run: |
           set -euo pipefail
-          if [ -z "$CF_TOKEN" ] || [ -z "$CF_ACCOUNT" ]; then
+          if [ -z "$PAGES_TOKEN" ] || [ -z "$CF_ACCOUNT" ]; then
             echo "Cloudflare secrets are not configured for this repository." >&2
             exit 1
           fi
-          API="https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/rum/site_info"
-          show_sites() {
-            jq '{success, result: [.result[]? | {id, host, auto_install, created}], errors: [.errors[]? | {code, message}]}'
-          }
-          echo "action=$ACTION host=$HOST"
-          if [ "$ACTION" = "inspect" ]; then
-            echo "--- Pages project Web Analytics configuration (read-only)"
-            curl -sS -H "Authorization: Bearer $PAGES_TOKEN" \
-              "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/pages/projects/dolphins-intuition" \
-              | jq '{success, errors: [.errors[]? | {code, message}], project: {name: .result.name, subdomain: .result.subdomain, canonical_deployment: (.result.canonical_deployment // null), latest_deployment: ((.result.latest_deployment // {}) | {id, environment, created_on, build_config: {web_analytics_tag: .build_config.web_analytics_tag, web_analytics_token: .build_config.web_analytics_token}}), deployment_configs: (.result.deployment_configs // {}) | with_entries(.value |= {compatibility_date, compatibility_flags})}}'
-            exit 0
-          fi
-          LIST="$(curl -sS --fail-with-body -H "Authorization: Bearer $CF_TOKEN" "$API/list")"
-          echo "--- before"
-          printf '%s' "$LIST" | show_sites
-          if [ "$ACTION" = "list" ]; then
-            exit 0
-          fi
-          if [ "$ACTION" != "enable" ]; then
-            echo "Unsupported action: $ACTION" >&2
+          echo "--- Pages project Web Analytics configuration (read-only)"
+          curl -sS --fail-with-body -H "Authorization: Bearer $PAGES_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/pages/projects/dolphins-intuition" \
+            | jq '{success, errors: [.errors[]? | {code, message}], project: {name: .result.name, subdomain: .result.subdomain, build_config: {web_analytics_tag: .result.build_config.web_analytics_tag, web_analytics_token: .result.build_config.web_analytics_token}, canonical_environment: .result.canonical_deployment.environment, canonical_commit: .result.canonical_deployment.deployment_trigger.metadata.commit_message}}'
+          echo "--- Public homepage Cloudflare beacon"
+          curl -sS --fail-with-body https://dolphinsintuition.com/ -o /tmp/di-home.html
+          if grep -q 'static.cloudflareinsights.com/beacon.min.js' /tmp/di-home.html; then
+            echo "beacon_present=true"
+            grep -o 'data-cf-beacon=.[^>]*' /tmp/di-home.html | head -1
+          else
+            echo "beacon_present=false"
             exit 1
           fi
-          ID="$(printf '%s' "$LIST" | jq -r --arg h "$HOST" '.result[]? | select(.host==$h) | .id' | head -1)"
-          if [ -n "$ID" ]; then
-            echo "Site $HOST already exists (id $ID); setting auto_install=true."
-            curl -sS --fail-with-body -X PUT \
-              -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" \
-              --data '{"auto_install":true}' "$API/$ID" | show_sites
-          else
-            echo "Creating site $HOST with auto_install=true."
-            curl -sS --fail-with-body -X POST \
-              -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" \
-              --data "$(jq -nc --arg h "$HOST" '{host:$h,auto_install:true}')" "$API" | show_sites
-          fi
-          echo "--- after"
-          curl -sS --fail-with-body -H "Authorization: Bearer $CF_TOKEN" "$API/list" | show_sites

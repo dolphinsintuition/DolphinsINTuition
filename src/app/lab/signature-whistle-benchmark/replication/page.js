@@ -179,15 +179,9 @@ export default function OpenWhistleReplicationPage() {
               <strong className="text-white/80">Protocol.</strong> C was selected on
               validation and the model refit on train+validation; the official test
               split was read once. Means, 95% intervals and per-class numbers follow
-              the official split. Code and raw results are in the
-              <a
-                className="link"
-                href="https://github.com/dolphinsintuition/dolphin-intuition"
-              >
-                {' '}
-                dolphin-intuition repository
-              </a>
-              .
+              the official split. The code and raw results for this analysis are not
+              yet public; we will link them here once they have been checked for
+              release.
             </li>
           </ul>
         </Section>

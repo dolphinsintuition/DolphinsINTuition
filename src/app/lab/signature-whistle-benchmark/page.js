@@ -1,18 +1,18 @@
 import Link from 'next/link'
 
 export const metadata = {
-  title: 'A signature whistle identity benchmark — the design',
+  title: 'A signature-whistle type benchmark — the design and the result',
   description:
-    'Give a model a dolphin whistle and ask which signature-whistle type it is. OpenWhistle (2026) supplies a public, labelled dataset. The protocol, the splits, the metrics and the traps.',
+    'Give a model a dolphin whistle and ask which signature-whistle type it is. OpenWhistle (2026) supplies a public, labelled dataset. The protocol, the splits, the metrics, the traps and the result of record: 85.11% accuracy / 0.8485 macro F1 on the official 450-clip test split.',
   alternates: { canonical: 'https://dolphinsintuition.com/lab/signature-whistle-benchmark/' },
 }
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'A signature whistle identity benchmark — the design',
+  headline: 'A signature-whistle type benchmark — the design and the result',
   description:
-    'The task, the splits, the metrics and the traps of a dolphin signature-whistle identity benchmark.',
+    'The task, the splits, the metrics and the traps of a dolphin signature-whistle type benchmark, with the result of record.',
   author: { '@type': 'Organization', name: 'Dolphins Intuition' },
   publisher: {
     '@type': 'Organization',
@@ -20,7 +20,7 @@ const jsonLd = {
     url: 'https://dolphinsintuition.com',
   },
   mainEntityOfPage: 'https://dolphinsintuition.com/lab/signature-whistle-benchmark/',
-  dateModified: '2026-12-28',
+  dateModified: '2027-01-02',
 }
 
 export default function SignatureWhistleBenchmarkPage() {
@@ -35,22 +35,83 @@ export default function SignatureWhistleBenchmarkPage() {
           Benchmark design
         </p>
         <h1 className="font-display text-4xl md:text-5xl font-bold leading-tight mb-6">
-          A signature whistle identity benchmark — the design
+          A signature-whistle type benchmark — the design and the result
         </h1>
         <p className="text-white/50 leading-relaxed mb-10">
           Give a model a dolphin whistle and ask which signature-whistle type it is.
-          OpenWhistle (2026) supplies a public, labelled dataset. Design note — no result
-          is claimed on this page. Last reviewed 28 December 2026.
+          OpenWhistle (2026) supplies a public, labelled dataset. This page is the
+          benchmark design and the result of record. Last reviewed 2 January 2027.
         </p>
 
-        <Section title="The task">
+        <Section title="Result of record — 2 January 2027">
           <p>
-            Input: one whistle clip. Output: the identity of the dolphin that produced it.
+            <strong className="text-white/80">85.11% accuracy / 0.8485 macro F1</strong>{' '}
+            on the official balanced six-class OpenWhistle test split: 2,100 train / 450
+            validation / 450 test clips, session-disjoint. The probe is the frozen
+            OpenWhistle wav2vec2 encoder with mean pooling (768-d) and a
+            logistic-regression classifier (C=0.003, refit on train+validation). That is
+            383 of the 450 test clips correct. The two figures are plain accuracy and
+            macro F1 on a balanced six-class benchmark; neither is a balanced-accuracy
+            metric.
+          </p>
+          <p>
+            Three GitHub Actions runs on 2 January 2027 HKT gave identical accuracy,
+            macro F1 and per-class F1:
           </p>
           <ul className="list">
             <li>
-              <strong className="text-white/80">Closed set</strong> — choose among N known
-              individuals.
+              <a
+                className="link"
+                href="https://github.com/dolphinsintuition/dolphin-intuition/actions/runs/53196456781"
+              >
+                Run 53196456781
+              </a>
+            </li>
+            <li>
+              <a
+                className="link"
+                href="https://github.com/dolphinsintuition/dolphin-intuition/actions/runs/53196467831"
+              >
+                Run 53196467831
+              </a>
+            </li>
+            <li>
+              <a
+                className="link"
+                href="https://github.com/dolphinsintuition/dolphin-intuition/actions/runs/53196478397"
+              >
+                Run 53196478397
+              </a>
+            </li>
+          </ul>
+          <p>
+            <strong className="text-white/80">Limits, beside the number:</strong>
+          </p>
+          <ul className="list">
+            <li>One dataset (OpenWhistle, CC BY 4.0), one site.</li>
+            <li>
+              Six whistle types. The weakest class is SW_Yosefa (per-class F1 0.6963).
+            </li>
+            <li>Not tested on recordings from any other site.</li>
+          </ul>
+          <p>
+            Signature-whistle type only: no individual identification, meaning or
+            translation claim, and nothing here is described as decoded. Mean+std
+            pooling is not claimed to beat mean-pool.
+          </p>
+        </Section>
+
+        <Section title="The task">
+          <p>
+            Input: one whistle clip. Output: its signature-whistle type. The label is a
+            reproducible class — not an independently verified record of the dolphin
+            that produced the clip. Report it as whistle-type classification, not
+            individual identification.
+          </p>
+          <ul className="list">
+            <li>
+              <strong className="text-white/80">Closed set</strong> — choose among the
+              known whistle-type classes.
             </li>
             <li>
               <strong className="text-white/80">Open set</strong> — the correct answer may
@@ -76,7 +137,7 @@ export default function SignatureWhistleBenchmarkPage() {
             </li>
             <li>
               <strong className="text-white/80">It is a gate.</strong> A model that cannot
-              recover individual identity from a whistle will not recover anything harder.
+              separate signature-whistle types will not recover anything harder.
             </li>
             <li>
               <strong className="text-white/80">It has a use.</strong> Passive acoustic
@@ -87,10 +148,10 @@ export default function SignatureWhistleBenchmarkPage() {
 
         <Section title="The data it needs">
           <ul className="list">
-            <li>Several whistles per individual, drawn from more than one recording.</li>
+            <li>Several examples per class, drawn from more than one recording.</li>
             <li>
-              Some individuals recorded at different times (and ideally places) so that
-              time and site are not confounded with identity.
+              Classes recorded at different times (and ideally places) so that time and
+              site are not confounded with the whistle type.
             </li>
             <li>Licence to redistribute the audio — otherwise there is no benchmark.</li>
           </ul>
@@ -190,11 +251,15 @@ export default function SignatureWhistleBenchmarkPage() {
 
         <Section title="Status">
           <p>
-            <strong className="text-white/80">Data available; no result claimed.</strong>{' '}
+            <strong className="text-white/80">
+              Result of record: 85.11% accuracy / 0.8485 macro F1 on the official
+              balanced 450-clip test split (2 January 2027).
+            </strong>{' '}
             The public OpenWhistle Classification dataset is available under CC-BY-4.0
-            (see above). This page remains a design note; no benchmark result is claimed
-            here. The recording-session split and an identity hold-out still need to be
-            fixed before a result can be reported.
+            (see above). Limits: one dataset, one site, six whistle types, weakest class
+            SW_Yosefa, not tested on recordings from any other site. This is
+            signature-whistle type classification only — no individual identification,
+            meaning or translation claim.
           </p>
           <p>
             Read our{' '}

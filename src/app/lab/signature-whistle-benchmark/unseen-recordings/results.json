@@ -1,0 +1,138 @@
+{
+  "task": "CK-14321",
+  "checked_at_hkt": "2027-01-02 18:20 HKT",
+  "status": "not_run",
+  "result": "No external corpus passed the pre-registered eligibility gate.",
+  "reason": "No public corpus combined actual signature-whistle audio, a clear dataset licence, independent labels mappable to the six frozen classes or NONE, and separate labelled validation recordings for choosing the NONE threshold.",
+  "protocol": "analysis/unseen_recordings_protocol.md",
+  "protocol_commit": "7af80e1",
+  "probe": {
+    "artifact": "analysis/artifacts/openwhistle_meanpool_probe.npz",
+    "sha256": "6c79be7186cd59cb1d95f1db3f2a1f7cc18cbac9e9dffd380bea4f0f4eb87eef",
+    "seed": 42,
+    "C": 0.003,
+    "classes": [
+      "NSW_1",
+      "SW_Luna",
+      "SW_Nana",
+      "SW_Neo",
+      "SW_Nikita",
+      "SW_Yosefa"
+    ],
+    "pooling": "mean",
+    "refit_or_retrained": false,
+    "inference_run": false
+  },
+  "signature_whistle_candidates": [
+    {
+      "id": "whoas-1912-69819",
+      "title": "First evidence for widespread sharing of stereotyped non-signature whistle types by wild dolphins",
+      "url": "https://doi.org/10.26025/1912/69819",
+      "landing_url": "https://hdl.handle.net/1912/69819",
+      "recording_content": "The WHOAS file list includes SW PB stimuli.tar (7.63 MB) and NSW.tar (34.06 MB). SW PB stimuli is a signature-whistle playback-stimulus archive, not a raw continuous-recording corpus.",
+      "licence": "No dataset-level reuse licence is stated in the DataCite record (rightsList empty) or the WHOI Dataverse metadata (license null, termsOfUse null). The description quotes the article notice that the article is distributed under a Creative Commons Attribution License; that is not an explicit dataset-level grant.",
+      "legally_usable": "not established; treated as not usable without permission",
+      "gate_failure": "Dataset licence is not established. Independent mapping of every stimulus to the six frozen types or NONE and a separate labelled validation partition are also not supplied."
+    },
+    {
+      "id": "figshare-33696637",
+      "title": "Acoustic dataset on geographic variation in bottlenose dolphin (Tursiops truncatus) signature whistles across five Mediterranean and Atlantic sites",
+      "url": "https://doi.org/10.6084/m9.figshare.33696637",
+      "landing_url": "https://figshare.com/articles/dataset/Acoustic_dataset_on_geographic_variation_in_bottlenose_dolphin_i_Tursiops_truncatus_i_signature_whistles_across_five_Mediterranean_and_Atlantic_sites/33696637",
+      "recording_content": "224 signature whistles, but the deposited files are extracted measurements only: SW_COFM.xlsx and SW_Parameters.xlsx. No audio files are present.",
+      "licence": "DataCite DOI metadata states CC BY 4.0. The Figshare API returned a null licence field on the checked date.",
+      "legally_usable": "the deposited tables are reusable under the DataCite CC BY 4.0 metadata; no audio is available to evaluate",
+      "gate_failure": "No whistle audio is deposited."
+    },
+    {
+      "id": "figshare-14893322",
+      "title": "Signature whistles of the demographic unit of bottlenose dolphins (Tursiops truncatus) inhabiting the Eastern Ligurian Sea: characterisation and comparison with the literature",
+      "url": "https://doi.org/10.6084/m9.figshare.14893322",
+      "landing_url": "https://tandf.figshare.com/articles/dataset/Signature_whistles_of_the_demographic_unit_of_bottlenose_dolphins_i_Tursiops_truncatus_i_inhabiting_the_Eastern_Ligurian_Sea_characterisation_and_comparison_with_the_literature/14893322",
+      "recording_content": "469 signature whistles were identified in the study, but the deposited files are three PDF supplements. No audio files are present.",
+      "licence": "CC BY 4.0 (Figshare API).",
+      "legally_usable": "the deposited PDFs are reusable under CC BY 4.0; no audio is available to evaluate",
+      "gate_failure": "No whistle audio is deposited."
+    }
+  ],
+  "adjacent_audio_screened_not_eligible": [
+    {
+      "id": "zenodo-23927414",
+      "title": "Azores Dolphin Whistle Clips: Bottlenose Dolphin and Risso's Dolphin",
+      "url": "https://doi.org/10.5281/zenodo.23927414",
+      "licence": "CC BY 4.0 (Zenodo record metadata).",
+      "legally_usable": "yes, with attribution",
+      "content": "163 bottlenose-dolphin and 44 Risso's-dolphin whistle clips, 96 kHz WAV.",
+      "gate_failure": "The record labels species and generic manually annotated whistles, not signature-whistle types or NONE. Using every clip as NONE would be an unverified assumption, and there is no labelled validation partition for choosing the threshold."
+    },
+    {
+      "id": "figshare-5011637",
+      "title": "Underwater recordings of the whistles of bottlenose dolphins in Fremantle Inner Harbour, Western Australia",
+      "url": "https://doi.org/10.6084/m9.figshare.5011637",
+      "licence": "CC BY 4.0 in DataCite DOI metadata. The Figshare API returned a null licence field on the checked date.",
+      "legally_usable": "yes under the DataCite metadata, with attribution",
+      "content": "336 WAV whistle recordings from Tursiops aduncus, with acoustic measurements and quality grades.",
+      "gate_failure": "The records are generic whistles, not labels for the six frozen signature-whistle types or NONE, and do not provide a validation partition for the threshold."
+    },
+    {
+      "id": "ieee-dataport-nnma-nb70",
+      "title": "Labeled Dataset of Dolphin Vocalizations Recorded During Structured Activities",
+      "url": "https://doi.org/10.21227/nnma-nb70",
+      "licence": "CC BY 4.0 (IEEE DataPort page and DataCite metadata).",
+      "legally_usable": "yes, with attribution, subject to the site's free-account download",
+      "content": "3,111 extracted bottlenose-dolphin whistles as WAV files from seven captive dolphins.",
+      "gate_failure": "Labels cover whistle versus multiple whistles and activity context, not signature-whistle types or NONE. It cannot supply independent ground truth for the six frozen classes and has no labelled validation partition for the threshold."
+    },
+    {
+      "id": "zenodo-22649833",
+      "title": "Eastern Mediterranean Dolphin Whistle Clips: Common Dolphin and Bottlenose Dolphin",
+      "url": "https://doi.org/10.5281/zenodo.22649833",
+      "licence": "Zenodo record says CC BY 4.0, but the deposited README says 'CC-BY-4.0 (proposed — confirm before publishing)' and contains an unresolved TODO to confirm with the originating laboratory.",
+      "legally_usable": "not established",
+      "content": "222 bottlenose-dolphin and 713 common-dolphin whistle-containing WAV clips.",
+      "gate_failure": "Licence confirmation is unresolved, and the clips are generic whistle segments without signature-type or NONE labels or a labelled threshold-validation partition."
+    }
+  ],
+  "other_signature_records_checked": [
+    {
+      "id": "dryad-9s4mw6mq0",
+      "url": "https://doi.org/10.5061/dryad.9s4mw6mq0",
+      "licence": "CC0 1.0",
+      "content": "1,888 signature whistles represented by CSV measurements and a sound-level CSV; no audio.",
+      "gate_failure": "No audio."
+    },
+    {
+      "id": "mendeley-m8zr9bdxrg",
+      "url": "https://doi.org/10.17632/m8zr9bdxrg.3",
+      "licence": "CC BY 4.0",
+      "content": "Excel data for Indo-Pacific humpback dolphin signature-whistle analysis; no audio.",
+      "gate_failure": "No audio."
+    },
+    {
+      "id": "dryad-rbnzs7hb4",
+      "url": "https://doi.org/10.5061/dryad.rbnzs7hb4",
+      "licence": "CC0 1.0",
+      "content": "60.01 GB of behavioural playback-experiment videos. Its usage note says acoustic files are stored with the first author and available upon request.",
+      "gate_failure": "Not a public signature-whistle audio corpus; the recordings are not deposited."
+    },
+    {
+      "id": "whoas-1912-66193",
+      "url": "https://doi.org/10.26025/1912/66193",
+      "content": "Record for a study of signature-whistle modifications; listed files are a Word readme and an Excel workbook, not audio.",
+      "licence": "No dataset-level reuse licence found in DataCite.",
+      "gate_failure": "No audio and no established dataset licence."
+    }
+  ],
+  "metrics": {
+    "accuracy": null,
+    "macro_f1": null,
+    "wrong_confident_answer_rate": null,
+    "reason": "The frozen probe was not run because no external corpus passed the eligibility gate."
+  },
+  "not_tested": [
+    "Cross-site or cross-population whistle-type accuracy",
+    "Accuracy, seven-label macro F1 and wrong-confident-answer rate on external recordings",
+    "None-of-these rejection at a validation-selected confidence threshold",
+    "Individual identification, meaning or translation"
+  ]
+}

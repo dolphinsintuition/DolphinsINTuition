@@ -37,6 +37,27 @@ const rows = [
     duration: '90 days',
     consent: 'Advertising (off by default)',
   },
+  {
+    name: '_clck',
+    type: 'First-party cookie',
+    purpose: 'Microsoft Clarity: keeps the Clarity user ID and preferences for this site. Set only after you accept analytics.',
+    duration: '1 year',
+    consent: 'Analytics',
+  },
+  {
+    name: '_clsk',
+    type: 'First-party cookie',
+    purpose: 'Microsoft Clarity: joins page views into one session recording. Set only after you accept analytics.',
+    duration: '1 day',
+    consent: 'Analytics',
+  },
+  {
+    name: 'CLID',
+    type: 'Third-party cookie (clarity.ms)',
+    purpose: 'Microsoft Clarity: identifies a first-time Clarity visitor across sites that use Clarity. Set only after you accept analytics.',
+    duration: '1 year',
+    consent: 'Analytics',
+  },
 ]
 
 export default function CookiesPage() {
@@ -51,7 +72,9 @@ export default function CookiesPage() {
         </h1>
         <p className="text-white/50 leading-relaxed mb-10">
           This site sets nothing on your device until you choose. The one exception is the
-          record of that choice itself, which is stored locally in your browser.
+          record of that choice itself, which is stored locally in your browser. Cloudflare
+          Web Analytics counts page views without cookies and without storing anything on
+          your device.
         </p>
 
         <div className="mb-10">
@@ -101,8 +124,14 @@ export default function CookiesPage() {
             roughly comparable; it is not used to follow you across sites.
           </p>
           <p>
-            Withdrawing consent also deletes any Google Analytics cookies this site has
-            already set in your browser.
+            Microsoft Clarity is not loaded at all unless you accept analytics: no script, no
+            request to Microsoft, no cookies. Cloudflare Web Analytics runs on every visit,
+            including when you reject, because it is cookieless — it counts page views in
+            aggregate and stores nothing on your device.
+          </p>
+          <p>
+            Withdrawing consent deletes any Google Analytics and Microsoft Clarity cookies
+            this site has already set in your browser and stops both tools recording.
           </p>
         </section>
 
@@ -112,10 +141,8 @@ export default function CookiesPage() {
           </h2>
           <p>
             Submitting the newsletter form keeps you on this site, and the form sets no
-            cookies. If you follow a link in an email from Kit, our email provider, Kit
-            may set its own cookies on its pages. Those are covered by Kit&apos;s policy,
-            not this one. Nothing on
-            dolphinsintuition.com sets advertising or social-media cookies.
+            cookies. Nothing on dolphinsintuition.com sets advertising or social-media
+            cookies.
           </p>
         </section>
 

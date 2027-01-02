@@ -9,10 +9,10 @@ export const metadata = {
 
 const evaluations = [
   {
-    name: 'Whisper large-v3 on seven field recordings',
+    name: 'Whisper large-v3 on six field recordings',
     status: 'Run — evaluated',
     detail:
-      'Seven recordings from public scientific archives, fed to a human-speech model one by one. The outputs were coherent but wrong: punctuation over clicks, invented words, no distinction between whistles and burst pulses.',
+      'Six recordings from public scientific archives, fed to a human-speech model one by one. The outputs were coherent but wrong: punctuation over clicks, invented words, no distinction between whistles and burst pulses.',
     link: { href: '/lab/whisper/', label: 'Read the evaluation' },
     tone: 'live',
   },
@@ -26,21 +26,23 @@ const evaluations = [
     tone: 'waiting',
   },
   {
-    name: 'Signature whistle identity',
-    status: 'Benchmark designed — not run',
+    name: 'Signature-whistle benchmark',
+    status: 'Run — baselines and replication note',
     detail:
-      'The cleanest task in the space: given a whistle, identify the individual. The answer is known, so a model that cannot do this cannot do anything harder. Design first, numbers later.',
-    link: { href: '/research/signature-whistles/', label: 'Why this task' },
-    tone: 'design',
+      'A public benchmark design and baselines on the OpenWhistle dataset. On the balanced 6-class task a frozen wav2vec2 probe with mean+std pooling reaches 85.56% accuracy / 85.52 macro F1, tying the published 85.55 fully fine-tuned best. A paired test on the same 450 test clips finds the difference from mean pooling not distinguishable from zero (accuracy +0.67 pp, paired-bootstrap 95% CI −1.33 to +2.67; exact McNemar p = 0.664), and the mean+std change did not replicate on the unbalanced or detection tasks; mean pooling is the default elsewhere. Labels are signature-whistle types, not independently verified individuals; one dataset, one site.',
+    link: { href: '/lab/signature-whistle-benchmark/', label: 'Benchmark design' },
+    link2: { href: '/lab/signature-whistle-benchmark/baseline/', label: 'Baselines' },
+    link3: { href: '/lab/signature-whistle-benchmark/replication/', label: 'Replication note' },
+    tone: 'live',
   },
 ]
 
 const requirements = [
-  ['Clips', '7 recordings — far too few to claim anything. This is the binding constraint.'],
-  ['Labels', 'The hard part. Our classification attempt failed on the label scheme before it failed on the model.'],
+  ['Clips', 'Whisper evaluation: six recordings. The signature-whistle benchmark uses the public OpenWhistle dataset (8,354 unbalanced / 3,000 balanced clips, CC-BY-4.0).'],
+  ['Labels', 'The hard part for the call-type work, where our classification attempt failed on the label scheme before it failed on the model. OpenWhistle supplies named signature-whistle types: a reproducible class label, not an independent record of the producer.'],
   ['Agreement', 'Who labelled it, and how often two people disagreed. Unknown for most public dolphin corpora.'],
   ['Licence', 'Anything we publish has to be redistributable, or it is not a benchmark.'],
-  ['Splits', 'Recordings, not clips, must be split — otherwise the same whistle appears in train and test.'],
+  ['Splits', 'Recordings, not clips, must be split — the OpenWhistle official split is by recording session. An individual hold-out for the open-set test still has to be fixed.'],
 ]
 
 export default function LabPage() {
@@ -94,6 +96,11 @@ export default function LabPage() {
                       {item.link2.label} →
                     </Link>
                   )}
+                  {item.link3 && (
+                    <Link className="link text-sm" href={item.link3.href}>
+                      {item.link3.label} →
+                    </Link>
+                  )}
                 </span>
               </article>
             ))}
@@ -113,8 +120,11 @@ export default function LabPage() {
             ))}
           </ul>
           <p>
-            We have one of these five. That is the honest state of the project, and saying
-            so is more useful than another confident summary.
+            We now have a public candidate dataset that addresses clips, labels, licence
+            and splits: OpenWhistle, CC-BY-4.0, with a recording-session field. Agreement
+            is still unknown for most public corpora, and an individual hold-out for the
+            open-set test still has to be fixed. That is the honest state of the project,
+            and saying so is more useful than another confident summary.
           </p>
         </Section>
 
@@ -150,7 +160,7 @@ export default function LabPage() {
           <p>
             The bottleneck is data. If you hold dolphin recordings you can share — field
             notes, hydrophone archives, dive footage with usable audio — we would rather
-            evaluate on your material than on the seven clips everyone reuses.
+            evaluate on your material than on the six recordings everyone reuses.
           </p>
           <p>
             <Link className="link" href="/contact/">

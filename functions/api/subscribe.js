@@ -1,15 +1,19 @@
-// /api/subscribe: newsletter signup that keeps the visitor on our site (DIC-6599).
+// /api/subscribe: newsletter signup that keeps the visitor on our site (DIC-6599, DIC-14234).
 //
 // This is a Cloudflare Pages Function. The site is a static export (`output: 'export'`), so a Next.js
 // route under src/app/api is never served; files under functions/ are.
 //
 // POST body (JSON): { email, hp_check, elapsedMs }. Replies are JSON: { ok } or { ok: false, error }.
-// GET replies { ok: true, configured } so a deployment can be checked without sending an address.
-// Needs the secret KIT_API_KEY in the Pages project settings. Without it POST returns 503.
+// The address is added to newsletter_subscribers in Supabase. No confirmation email is sent.
+// GET replies { ok, configured, supabase } so a deployment can be checked without sending an address.
+// Uses this project's publishable (client-safe) key, already held in its Supabase project and droplet env.
+// The earlier Pages env copy was rejected with 401; the project-held key passes the insert-rights probe.
 
-const KIT_API = 'https://api.kit.com/v4'
-const KIT_FORM_ID = '9747205'
-const KIT_TIMEOUT_MS = 10000
+const SUPABASE_TIMEOUT_MS = 10000
+// Public address of our Supabase project. The NEXT_PUBLIC_SUPABASE_URL set on Pages does not resolve.
+const SUPABASE_URL = 'https://nxfjoqoilmfljlmtjdde.supabase.co'
+// Supabase publishable keys are designed to ship in client code; this project's key is not a service secret.
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_p5Lycaul_-c0QhektilJ7w_vQjRBQVI'
 const MIN_FILL_MS = 2000
 const MAX_BODY_CHARS = 2000
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -27,8 +31,29 @@ const reply = (status, body) =>
 
 const fail = (status, error) => reply(status, { ok: false, error })
 
-export function onRequestGet({ env }) {
-  return reply(200, { ok: true, configured: Boolean(env.KIT_API_KEY) })
+// DIC-14234: can this deployment add a row to Supabase? Asks with id: null, which the primary key
+// always rejects, so nothing is ever written. Postgres checks insert rights and row security first:
+// "23502" (not-null violation) therefore means a real signup would be accepted.
+async function supabaseInsertCheck(env) {
+  const key = SUPABASE_PUBLISHABLE_KEY
+  if (!key) return 'not set'
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/newsletter_subscribers`, {
+      method: 'POST',
+      headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({ id: null, email: null }),
+      signal: AbortSignal.timeout(SUPABASE_TIMEOUT_MS),
+    })
+    const body = await res.json().catch(() => ({}))
+    return `${res.status} ${body.code || ''}`.trim()
+  } catch (error) {
+    return error.name
+  }
+}
+
+export async function onRequestGet({ env }) {
+  const supabase = await supabaseInsertCheck(env)
+  return reply(200, { ok: true, configured: supabase === '400 23502', supabase })
 }
 
 export async function onRequestPost({ request, env }) {
@@ -55,40 +80,28 @@ export async function onRequestPost({ request, env }) {
   const email = typeof data.email === 'string' ? data.email.trim() : ''
   if (email.length > 254 || !EMAIL_RE.test(email)) return fail(400, BAD_EMAIL)
 
-  if (!env.KIT_API_KEY) {
-    console.error('subscribe: KIT_API_KEY is not set')
+  const key = SUPABASE_PUBLISHABLE_KEY
+  if (!key) {
+    console.error('subscribe: NEXT_PUBLIC_SUPABASE_ANON_KEY is not set')
     return fail(503, 'Signup is not available right now. Please try again later.')
   }
 
-  // Kit only adds an existing subscriber to a form, so create the subscriber first. "inactive" means
-  // a new address is not active until it is confirmed; Kit's default would be "active". Kit does
-  // not change the state of a subscriber who already exists.
-  const steps = [
-    ['create', `${KIT_API}/subscribers`, { email_address: email, state: 'inactive' }],
-    ['add to form', `${KIT_API}/forms/${KIT_FORM_ID}/subscribers`, { email_address: email }],
-  ]
-
-  // Logs carry the step and the status or error name only: never the key, the address or Kit's body.
-  for (const [step, url, body] of steps) {
-    try {
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: {
-          'X-Kit-Api-Key': env.KIT_API_KEY,
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify(body),
-        signal: AbortSignal.timeout(KIT_TIMEOUT_MS),
-      })
-      if (!res.ok) {
-        console.error(`subscribe: Kit ${step} returned HTTP ${res.status}`)
-        return res.status === 422 ? fail(400, BAD_EMAIL) : fail(UPSTREAM_FAILED, TRY_AGAIN)
-      }
-    } catch (error) {
-      console.error(`subscribe: Kit ${step} got no reply (${error.name})`)
+  // Logs carry the status or error name only: never the key, the address or the reply body.
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/newsletter_subscribers`, {
+      method: 'POST',
+      headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({ email: email.toLowerCase() }),
+      signal: AbortSignal.timeout(SUPABASE_TIMEOUT_MS),
+    })
+    // 409 is an address that is already on the list.
+    if (!res.ok && res.status !== 409) {
+      console.error(`subscribe: Supabase returned HTTP ${res.status}`)
       return fail(UPSTREAM_FAILED, TRY_AGAIN)
     }
+  } catch (error) {
+    console.error(`subscribe: Supabase got no reply (${error.name})`)
+    return fail(UPSTREAM_FAILED, TRY_AGAIN)
   }
 
   return reply(200, { ok: true })

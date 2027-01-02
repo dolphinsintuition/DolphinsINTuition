@@ -44,6 +44,12 @@ const entries = [
     body: 'The replication note called the balanced mean+std difference “Improved” and the explainer called it a “gain”. A paired test on the same 450 test clips found the difference from mean pooling not statistically distinguishable from zero (accuracy Δ +0.67 pp, paired-bootstrap 95% CI −1.33 to +2.67; macro F1 Δ +0.90 pp, CI −1.15 to +2.99; exact McNemar p = 0.664). The numbers are unchanged; both pages now say so.',
     link: { href: '/lab/signature-whistle-benchmark/replication/', label: 'The corrected replication note' },
   },
+  {
+    date: '2 January 2027',
+    title: 'The lab index still said seven recordings and that the benchmark had not run',
+    body: 'The evaluation page had been corrected to six recordings on 26 December, but the lab index — written earlier — still said seven and still described the signature-whistle benchmark as “designed — not run”. Corrected: the index now says six recordings, and the benchmark entry shows what exists — a public design and baselines on the OpenWhistle dataset, a balanced-only positive point estimate that did not replicate broadly, and a paired test finding the difference from mean pooling not distinguishable from zero. Labels are signature-whistle types, not verified individuals. The index and the about page now also link the one-page project brief.',
+    link: { href: '/lab/', label: 'The corrected lab index' },
+  },
 ]
 
 export default function CorrectionsPage() {
@@ -58,7 +64,7 @@ export default function CorrectionsPage() {
         </h1>
         <p className="text-white/50 leading-relaxed mb-10">
           A lab that never corrects is not measuring. Every claim this project has had
-          to change is recorded here, with the date and the reason. Last reviewed 1
+          to change is recorded here, with the date and the reason. Last reviewed 2
           January 2027.
         </p>
 

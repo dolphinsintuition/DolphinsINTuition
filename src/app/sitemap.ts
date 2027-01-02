@@ -26,6 +26,7 @@ const pages: Array<{ path: string; priority: number; changeFrequency: 'weekly' |
     changeFrequency: 'weekly' as const,
   })),
   { path: '/lab/', priority: 0.9, changeFrequency: 'weekly' },
+  { path: '/lab/whistle-demo/', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/lab/whisper/', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/lab/dolphingemma-eval/', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/lab/reproducibility/', priority: 0.7, changeFrequency: 'monthly' },

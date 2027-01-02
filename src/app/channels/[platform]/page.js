@@ -66,7 +66,7 @@ export default async function ChannelPage({ params }) {
                 />
               </div>
               <p className="mt-3 text-xs text-white/30">
-                Screenshot of the public {channel.name} channel, 2 Jan 2027 (HKT).
+                {channel.captureNote || `Screenshot of the public ${channel.name} channel, 2 Jan 2027 (HKT).`}
               </p>
             </div>
 

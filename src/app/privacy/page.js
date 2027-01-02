@@ -42,8 +42,10 @@ export default function PrivacyPage() {
             device and browser information. Microsoft Clarity records how pages are used —
             the pages you view, clicks and taps, scrolling and mouse movement, approximate
             location and device and browser details — and produces heatmaps and session
-            replays. Clarity is configured not to use advertising storage. Both use the
-            cookies listed on the{' '}
+            replays. Clarity runs in Consent Mode: accepting analytics grants analytics
+            storage and denies advertising storage, so no Microsoft cookies are set on
+            Microsoft&apos;s own domains (verified 2 January 2027). Both use the cookies
+            listed on the{' '}
             <a className="link" href="/cookies/">
               cookie page
             </a>

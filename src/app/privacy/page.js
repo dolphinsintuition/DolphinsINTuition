@@ -52,10 +52,10 @@ export default function PrivacyPage() {
             profiles.
           </p>
           <p>
-            If you reject analytics, the Google Analytics tag still loads in cookieless
+            Until you choose, and if you reject analytics, the Google Analytics tag still loads in cookieless
             mode: Google Analytics receives a page-view ping with no cookies and no
-            persistent identifier. Microsoft Clarity is not loaded at all. Nothing is
-            stored on your device. You can withdraw a previous acceptance at any time —
+            persistent identifier. Microsoft Clarity is not loaded at all. No analytics
+            cookies are stored on your device. You can withdraw a previous acceptance at any time —
             use <CookieSettingsLink className="link" /> in the footer, or clear the site
             data in your browser.
           </p>
@@ -79,6 +79,14 @@ export default function PrivacyPage() {
             inference API to be transcribed by an open speech model. The file is used for
             that request and is not stored by us. Do not upload recordings you do not have
             the right to share, or anything private that happens to contain speech.
+          </p>
+
+          <h3 className="subhead">Fonts and video thumbnails</h3>
+          <p>
+            Pages load their fonts from Google Fonts and Fontshare, and the Videos page loads
+            thumbnail images from YouTube. Your browser requests these files directly from those
+            services, so they receive your IP address and standard request data. This happens
+            whether or not you accept analytics.
           </p>
 
           <h3 className="subhead">Server logs</h3>

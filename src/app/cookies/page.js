@@ -12,21 +12,21 @@ const rows = [
     name: 'di_consent_v1',
     type: 'Local storage (not a cookie)',
     purpose: 'Remembers your analytics choice so the banner does not reappear.',
-    duration: '12 months or until you clear site data',
+    duration: 'Until you clear site data',
     consent: 'Essential',
   },
   {
     name: '_ga',
     type: 'First-party cookie',
     purpose: 'Google Analytics: distinguishes one browser from another. Set only after you accept analytics.',
-    duration: '2 years',
+    duration: 'Up to 2 years (some browsers cap it at 400 days)',
     consent: 'Analytics',
   },
   {
     name: '_ga_MNB4PKHG79',
     type: 'First-party cookie',
     purpose: 'Google Analytics: keeps session state for this property. Set only after you accept analytics.',
-    duration: '2 years',
+    duration: 'Up to 2 years (some browsers cap it at 400 days)',
     consent: 'Analytics',
   },
   {
@@ -117,7 +117,8 @@ export default function CookiesPage() {
             What happens when you reject
           </h2>
           <p>
-            Google Analytics loads in cookieless mode. No cookies are written and no
+            Google Analytics loads in cookieless mode, as it also does before you have made a
+            choice. No cookies are written and no
             identifier is kept, but a page-view ping still reaches Google with a coarse,
             non-persistent signal. We keep it that way so aggregate traffic numbers remain
             roughly comparable; it is not used to follow you across sites.

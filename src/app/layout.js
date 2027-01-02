@@ -3,6 +3,7 @@ import Nav from '../components/Nav'
 import Footer from '../components/Footer'
 import ConsentBanner from '../components/ConsentBanner'
 import ChannelClickTracker from '../components/ChannelClickTracker'
+import PageExitTracker from '../components/PageExitTracker'
 import ClarityAnalytics from '../components/ClarityAnalytics'
 import Script from 'next/script'
 import { CONSENT_STORAGE_KEY } from '../lib/consent'
@@ -254,6 +255,7 @@ export default function RootLayout({ children }) {
         <ConsentBanner />
         <ClarityAnalytics />
         <ChannelClickTracker />
+        <PageExitTracker />
       </body>
     </html>
   )

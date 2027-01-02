@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { getAllBlogPosts } from '@/lib/blog'
+import { readyChannels } from '@/lib/channels'
 
 export const dynamic = 'force-static'
 
@@ -18,7 +19,14 @@ const pages: Array<{ path: string; priority: number; changeFrequency: 'weekly' |
   { path: '/blog/', priority: 0.7, changeFrequency: 'weekly' },
   { path: '/newsletter/', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/log/', priority: 0.5, changeFrequency: 'monthly' },
+  { path: '/channels/', priority: 0.7, changeFrequency: 'weekly' },
+  ...readyChannels.map((channel) => ({
+    path: `/channels/${channel.key}/`,
+    priority: 0.6,
+    changeFrequency: 'weekly' as const,
+  })),
   { path: '/lab/', priority: 0.9, changeFrequency: 'weekly' },
+  { path: '/lab/whistle-demo/', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/lab/whisper/', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/lab/dolphingemma-eval/', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/lab/reproducibility/', priority: 0.7, changeFrequency: 'monthly' },

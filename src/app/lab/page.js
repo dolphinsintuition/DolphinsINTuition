@@ -7,6 +7,15 @@ export const metadata = {
   alternates: { canonical: 'https://dolphinsintuition.com/lab/' },
 }
 
+const whistleDemo = {
+  name: 'What kind of whistle is this?',
+  status: 'Demo — six test clips',
+  detail:
+    'Pick one of six real OpenWhistle test clips, play it, and see the frozen mean-pool probe’s predicted signature-whistle type and confidence. Answers were worked out in advance; strong, weak and wrong cases are all shown. No upload box in this version.',
+  link: { href: '/lab/whistle-demo/', label: 'Try the demo' },
+  tone: 'live',
+}
+
 const evaluations = [
   {
     name: 'Whisper large-v3 on six field recordings',
@@ -60,6 +69,25 @@ export default function LabPage() {
           time, one model at a time, with the failures kept in the record. This page is the
           index of what has actually been run — and, deliberately, what has not.
         </p>
+
+        <Section title="Demo">
+          <article className="rounded-xl border border-white/10 bg-ocean-deep/60 p-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+              <h3 className="font-display text-base font-semibold text-white">
+                {whistleDemo.name}
+              </h3>
+              <span className="text-[11px] uppercase tracking-widest text-teal-bio">
+                {whistleDemo.status}
+              </span>
+            </div>
+            <p className="text-white/55 text-[15px] leading-relaxed mb-3">
+              {whistleDemo.detail}
+            </p>
+            <Link className="link text-sm" href={whistleDemo.link.href}>
+              {whistleDemo.link.label} →
+            </Link>
+          </article>
+        </Section>
 
         <Section title="Evaluations">
           <div className="space-y-6">

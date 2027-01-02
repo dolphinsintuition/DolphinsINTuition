@@ -51,48 +51,6 @@ const rows = [
     duration: '1 day',
     consent: 'Analytics',
   },
-  {
-    name: 'CLID',
-    type: 'Third-party cookie (clarity.ms)',
-    purpose: 'Microsoft Clarity: identifies a first-time Clarity visitor across sites that use Clarity. Set only after you accept analytics.',
-    duration: '1 year',
-    consent: 'Analytics',
-  },
-  {
-    name: 'MUID',
-    type: 'Third-party cookie (bing.com, clarity.ms)',
-    purpose: 'Microsoft: identifies unique web browsers visiting Microsoft sites. Microsoft says it is used for advertising, site analytics and other operational purposes. Set only after you accept analytics.',
-    duration: '13 months',
-    consent: 'Analytics',
-  },
-  {
-    name: 'MR',
-    type: 'Third-party cookie (bing.com, clarity.ms)',
-    purpose: 'Microsoft: indicates whether to refresh MUID. Set only after you accept analytics.',
-    duration: '7 days',
-    consent: 'Analytics',
-  },
-  {
-    name: 'SM',
-    type: 'Third-party cookie (clarity.ms)',
-    purpose: 'Microsoft: synchronises MUID across Microsoft domains. Set only after you accept analytics.',
-    duration: 'Until you close the browser',
-    consent: 'Analytics',
-  },
-  {
-    name: 'ANONCHK',
-    type: 'Third-party cookie (clarity.ms)',
-    purpose: 'Microsoft: indicates whether MUID is passed to an advertising cookie. Microsoft says Clarity does not use that cookie. Set only after you accept analytics.',
-    duration: 'Less than a day',
-    consent: 'Analytics',
-  },
-  {
-    name: 'SRM_B',
-    type: 'Third-party cookie (bing.com)',
-    purpose: 'Set by bing.com while Clarity loads. Microsoft’s Clarity cookie list does not describe it. Set only after you accept analytics.',
-    duration: '13 months',
-    consent: 'Analytics',
-  },
 ]
 
 export default function CookiesPage() {
@@ -147,6 +105,12 @@ export default function CookiesPage() {
           </table>
         </div>
 
+        <p className="text-white/40 text-xs leading-relaxed mb-12">
+          Microsoft Clarity runs in Consent Mode: accepting analytics grants analytics storage
+          and denies advertising storage. In a clean-browser test on 2 January 2027 that set
+          _clck and _clsk (first-party) and no Microsoft cookies on clarity.ms or bing.com.
+        </p>
+
         <section className="mb-10 space-y-4 text-white/55 leading-relaxed text-[15px]">
           <h2 className="font-display text-xl font-semibold text-white mb-4">
             What happens when you reject
@@ -165,10 +129,10 @@ export default function CookiesPage() {
             aggregate and stores nothing on your device.
           </p>
           <p>
-            Withdrawing consent deletes the Google Analytics and Microsoft Clarity cookies stored
-            under this site&apos;s own name and stops both tools recording. It cannot delete the
-            cookies Microsoft set on clarity.ms and bing.com: those stay until they expire or you
-            clear them in your browser.
+            Withdrawing consent deletes the Google Analytics and Microsoft Clarity cookies set
+            on this site and stops both tools recording. Clarity runs in Consent Mode with
+            advertising storage denied, so accepting analytics sets no cookies on Microsoft&apos;s
+            own domains (clarity.ms, bing.com) — verified in a clean-browser test on 2 January 2027.
           </p>
         </section>
 
@@ -178,9 +142,8 @@ export default function CookiesPage() {
           </h2>
           <p>
             Submitting the newsletter form keeps you on this site, and the form sets no
-            cookies. If you accept analytics, Microsoft Clarity also leads to cookies on Microsoft&apos;s
-            own domains (clarity.ms and bing.com), listed above. Nothing on dolphinsintuition.com
-            sets social-media cookies.
+            cookies. Nothing on dolphinsintuition.com sets advertising or social-media
+            cookies.
           </p>
         </section>
 

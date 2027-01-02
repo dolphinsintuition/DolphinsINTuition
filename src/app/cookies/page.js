@@ -58,6 +58,41 @@ const rows = [
     duration: '1 year',
     consent: 'Analytics',
   },
+  {
+    name: 'MUID',
+    type: 'Third-party cookie (bing.com, clarity.ms)',
+    purpose: 'Microsoft: identifies unique web browsers visiting Microsoft sites. Microsoft says it is used for advertising, site analytics and other operational purposes. Set only after you accept analytics.',
+    duration: '13 months',
+    consent: 'Analytics',
+  },
+  {
+    name: 'MR',
+    type: 'Third-party cookie (bing.com, clarity.ms)',
+    purpose: 'Microsoft: indicates whether to refresh MUID. Set only after you accept analytics.',
+    duration: '7 days',
+    consent: 'Analytics',
+  },
+  {
+    name: 'SM',
+    type: 'Third-party cookie (clarity.ms)',
+    purpose: 'Microsoft: synchronises MUID across Microsoft domains. Set only after you accept analytics.',
+    duration: 'Until you close the browser',
+    consent: 'Analytics',
+  },
+  {
+    name: 'ANONCHK',
+    type: 'Third-party cookie (clarity.ms)',
+    purpose: 'Microsoft: indicates whether MUID is passed to an advertising cookie. Microsoft says Clarity does not use that cookie. Set only after you accept analytics.',
+    duration: 'Less than a day',
+    consent: 'Analytics',
+  },
+  {
+    name: 'SRM_B',
+    type: 'Third-party cookie (bing.com)',
+    purpose: 'Set by bing.com while Clarity loads. Microsoft’s Clarity cookie list does not describe it. Set only after you accept analytics.',
+    duration: '13 months',
+    consent: 'Analytics',
+  },
 ]
 
 export default function CookiesPage() {
@@ -130,8 +165,10 @@ export default function CookiesPage() {
             aggregate and stores nothing on your device.
           </p>
           <p>
-            Withdrawing consent deletes any Google Analytics and Microsoft Clarity cookies
-            this site has already set in your browser and stops both tools recording.
+            Withdrawing consent deletes the Google Analytics and Microsoft Clarity cookies stored
+            under this site&apos;s own name and stops both tools recording. It cannot delete the
+            cookies Microsoft set on clarity.ms and bing.com: those stay until they expire or you
+            clear them in your browser.
           </p>
         </section>
 
@@ -141,8 +178,9 @@ export default function CookiesPage() {
           </h2>
           <p>
             Submitting the newsletter form keeps you on this site, and the form sets no
-            cookies. Nothing on dolphinsintuition.com sets advertising or social-media
-            cookies.
+            cookies. If you accept analytics, Microsoft Clarity also leads to cookies on Microsoft&apos;s
+            own domains (clarity.ms and bing.com), listed above. Nothing on dolphinsintuition.com
+            sets social-media cookies.
           </p>
         </section>
 

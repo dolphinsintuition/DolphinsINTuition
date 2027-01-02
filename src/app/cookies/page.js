@@ -51,6 +51,20 @@ const rows = [
     duration: '1 day',
     consent: 'Analytics',
   },
+  {
+    name: '_fbp',
+    type: 'First-party cookie',
+    purpose: 'Meta Pixel: browser identifier used for measuring and targeting Facebook and Instagram ads. Set only after you accept analytics.',
+    duration: 'Up to 90 days',
+    consent: 'Analytics (also used for ads)',
+  },
+  {
+    name: '_fbc',
+    type: 'First-party cookie',
+    purpose: 'Meta Pixel: keeps the Facebook click ID when you arrive from a Facebook ad, for attribution and ad targeting. Set only after you accept analytics.',
+    duration: 'Up to 90 days',
+    consent: 'Analytics (also used for ads)',
+  },
 ]
 
 export default function CookiesPage() {
@@ -109,6 +123,10 @@ export default function CookiesPage() {
           Microsoft Clarity runs in Consent Mode: accepting analytics grants analytics storage
           and denies advertising storage. In a clean-browser test on 2 January 2027 that set
           _clck and _clsk (first-party) and no Microsoft cookies on clarity.ms or bing.com.
+          Meta Pixel loads only after you accept analytics, then sends page-view and signup
+          events to Meta (Facebook) for measuring and targeting Facebook and Instagram ads;
+          Meta may also read or set cookies on its own domains. Before consent, no Meta Pixel
+          script is loaded and no request is sent to connect.facebook.net or facebook.com.
         </p>
 
         <section className="mb-10 space-y-4 text-white/55 leading-relaxed text-[15px]">
@@ -123,16 +141,18 @@ export default function CookiesPage() {
             roughly comparable; it is not used to follow you across sites.
           </p>
           <p>
-            Microsoft Clarity is not loaded at all unless you accept analytics: no script, no
-            request to Microsoft, no cookies. Cloudflare Web Analytics runs on every visit,
-            including when you reject, because it is cookieless — it counts page views in
-            aggregate and stores nothing on your device.
+            Microsoft Clarity and Meta Pixel are not loaded at all unless you accept analytics:
+            no script, no request to Microsoft or Meta, no cookies. Cloudflare Web Analytics
+            runs on every visit, including when you reject, because it is cookieless — it
+            counts page views in aggregate and stores nothing on your device.
           </p>
           <p>
-            Withdrawing consent deletes the Google Analytics and Microsoft Clarity cookies set
-            on this site and stops both tools recording. Clarity runs in Consent Mode with
-            advertising storage denied, so accepting analytics sets no cookies on Microsoft&apos;s
-            own domains (clarity.ms, bing.com) — verified in a clean-browser test on 2 January 2027.
+            Withdrawing consent deletes the Google Analytics, Microsoft Clarity and Meta Pixel
+            cookies set on this site and stops all three tools recording. Clarity runs in
+            Consent Mode with advertising storage denied, so accepting analytics sets no cookies
+            on Microsoft&apos;s own domains (clarity.ms, bing.com) — verified in a clean-browser
+            test on 2 January 2027. Meta Pixel is told to revoke consent and sends no further
+            events.
           </p>
         </section>
 
@@ -141,9 +161,11 @@ export default function CookiesPage() {
             Third-party cookies
           </h2>
           <p>
-            Submitting the newsletter form keeps you on this site, and the form sets no
-            cookies. Nothing on dolphinsintuition.com sets advertising or social-media
-            cookies.
+            Submitting the newsletter form keeps you on this site, and the form sets no cookies.
+            Before you accept analytics, nothing on dolphinsintuition.com loads an advertising
+            or social-media pixel. If you accept, Meta Pixel sends event data to Meta (Facebook)
+            and Meta may set or read cookies on its own domains, including facebook.com. Those
+            cookies are controlled by Meta and your Facebook settings, not by this site.
           </p>
         </section>
 

@@ -81,10 +81,10 @@ export function openConsentSettings() {
   window.dispatchEvent(new CustomEvent(CONSENT_OPEN_EVENT))
 }
 
-/** Remove GA/Ads cookies that may have been set before consent was withdrawn. */
+/** Remove analytics/advertising cookies that may have been set before consent was withdrawn. */
 export function clearAnalyticsCookies() {
   if (typeof document === 'undefined') return
-  const prefixes = ['_ga', '_gid', '_gcl']
+  const prefixes = ['_ga', '_gid', '_gcl', '_fbp', '_fbc']
   const host = window.location.hostname
   const domains = ['', host, `.${host}`, `.${host.split('.').slice(-2).join('.')}`]
 

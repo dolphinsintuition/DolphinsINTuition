@@ -34,32 +34,35 @@ export default function PrivacyPage() {
         </Section>
 
         <Section title="What we collect">
-          <h3 className="subhead">Analytics — only with your consent</h3>
+          <h3 className="subhead">Analytics and advertising measurement — only with your consent</h3>
           <p>
-            If you accept analytics, two tools run. Google Analytics 4 records page views
+            If you accept analytics, three tools run. Google Analytics 4 records page views
             and basic interaction data: the page you visited, the address of the page that
             referred you, an approximate location derived from your IP address, and general
             device and browser information. Microsoft Clarity records how pages are used —
             the pages you view, clicks and taps, scrolling and mouse movement, approximate
             location and device and browser details — and produces heatmaps and session
-            replays. Clarity runs in Consent Mode: accepting analytics grants analytics
+            replays. Meta Pixel records page views and clicks on newsletter signup or subscribe
+            controls and sends those events to Meta (Facebook); it may set first-party cookies
+            such as _fbp and _fbc. We use Meta Pixel for measuring and targeting Facebook and
+            Instagram ads. Clarity runs in Consent Mode: accepting analytics grants analytics
             storage and denies advertising storage, so no Microsoft cookies are set on
-            Microsoft&apos;s own domains (verified 2 January 2027). Both use the cookies
+            Microsoft&apos;s own domains (verified 2 January 2027). They use the cookies
             listed on the{' '}
             <a className="link" href="/cookies/">
               cookie page
             </a>
-            . We use this to see which parts of the site are read and where readers get
-            stuck. We do not use it for advertising, and we do not build individual
-            profiles.
+            . Google Analytics and Clarity help us see which parts of the site are read and
+            where readers get stuck; we do not use them to build individual profiles.
           </p>
           <p>
             Until you choose, and if you reject analytics, the Google Analytics tag still loads in cookieless
             mode: Google Analytics receives a page-view ping with no cookies and no
-            persistent identifier. Microsoft Clarity is not loaded at all. No analytics
-            cookies are stored on your device. You can withdraw a previous acceptance at any time —
-            use <CookieSettingsLink className="link" /> in the footer, or clear the site
-            data in your browser.
+            persistent identifier. Microsoft Clarity and Meta Pixel are not loaded at all:
+            no script is requested from Microsoft or Meta and no cookies from them are stored.
+            Meta Pixel loads and sends events only after you accept analytics. You can withdraw
+            a previous acceptance at any time — use <CookieSettingsLink className="link" /> in
+            the footer, or clear the site data in your browser.
           </p>
           <p>
             Separately, Cloudflare Web Analytics runs on every visit without cookies or any
@@ -109,8 +112,9 @@ export default function PrivacyPage() {
         <Section title="Why we are allowed to process it">
           <ul className="list">
             <li>
-              <strong className="text-white/80">Consent</strong> — analytics cookies and the
-              newsletter. You can withdraw consent at any time.
+              <strong className="text-white/80">Consent</strong> — analytics cookies, the Meta
+              Pixel (for measuring and targeting Facebook and Instagram ads), and the newsletter.
+              You can withdraw consent at any time.
             </li>
             <li>
               <strong className="text-white/80">Your request</strong> — the demo transcription
@@ -126,20 +130,22 @@ export default function PrivacyPage() {
         <Section title="Who else is involved">
           <p>
             We use a small number of processors: Google (Analytics), Microsoft (Clarity),
-            Supabase (newsletter list), Hugging Face (speech transcription), and Cloudflare
-            (hosting and cookieless Web Analytics). Each processes data under its own terms
-            and only for the purposes above. Some of them are in the United States;
-            transfers rely on the UK/EU standard contractual clauses or an equivalent
+            Meta (Meta Pixel), Supabase (newsletter list), Hugging Face (speech transcription),
+            and Cloudflare (hosting and cookieless Web Analytics). Each processes data under
+            its own terms and only for the purposes above. Some of them are in the United
+            States; transfers rely on the UK/EU standard contractual clauses or an equivalent
             safeguard.
           </p>
           <p>
-            We do not sell personal data, and we do not share it for advertising.
+            We do not sell personal data. Website event data is shared with Meta through the
+            Meta Pixel only when you accept analytics, for measuring and targeting Facebook
+            and Instagram ads.
           </p>
         </Section>
 
         <Section title="How long we keep it">
           <ul className="list">
-            <li>Analytics: GA4 as set in our property, at most 14 months; Clarity recordings and heatmaps follow the retention setting in our Clarity project.</li>
+            <li>Analytics: GA4 as set in our property, at most 14 months; Clarity recordings and heatmaps follow the retention setting in our Clarity project; Meta Pixel cookies _fbp and _fbc last up to 90 days, and event data follows the retention setting in our Meta business account.</li>
             <li>
               Newsletter: until you ask to be removed, plus a short suppression record so we do not
               email you again by mistake.

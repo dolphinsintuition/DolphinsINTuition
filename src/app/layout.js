@@ -5,6 +5,7 @@ import ConsentBanner from '../components/ConsentBanner'
 import ChannelClickTracker from '../components/ChannelClickTracker'
 import PageExitTracker from '../components/PageExitTracker'
 import ClarityAnalytics from '../components/ClarityAnalytics'
+import MetaPixel from '../components/MetaPixel'
 import Script from 'next/script'
 import { CONSENT_STORAGE_KEY } from '../lib/consent'
 
@@ -254,6 +255,7 @@ export default function RootLayout({ children }) {
         <Footer />
         <ConsentBanner />
         <ClarityAnalytics />
+        <MetaPixel />
         <ChannelClickTracker />
         <PageExitTracker />
       </body>

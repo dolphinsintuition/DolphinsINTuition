@@ -34,6 +34,7 @@ const pages: Array<{ path: string; priority: number; changeFrequency: 'weekly' |
   { path: '/research/signature-whistles/', priority: 0.8, changeFrequency: 'yearly' },
   { path: '/lab/signature-whistle-benchmark/', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/lab/signature-whistle-benchmark/replication/', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/lab/signature-whistle-benchmark/unseen-recordings/', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/lab/signature-whistle-benchmark/baseline/', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/research/diana-reiss/', priority: 0.5, changeFrequency: 'yearly' },
   { path: '/lab/why-not-translation/', priority: 0.7, changeFrequency: 'yearly' },

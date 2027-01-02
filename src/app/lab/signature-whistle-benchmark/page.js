@@ -270,6 +270,17 @@ export default function SignatureWhistleBenchmarkPage() {
             official tasks.
           </p>
           <p>
+            Read the{' '}
+            <Link
+              className="link"
+              href="/lab/signature-whistle-benchmark/unseen-recordings/"
+            >
+              unseen-recordings note
+            </Link>
+            : no external signature-whistle corpus passed the eligibility gate, so the
+            frozen probe was not run beyond OpenWhistle.
+          </p>
+          <p>
             <strong className="text-white/80">First baseline numbers (28 December 2026):</strong>{' '}
             <Link className="link" href="/lab/signature-whistle-benchmark/baseline/">
               majority and logistic-regression baselines, and a leave-one-individual-out

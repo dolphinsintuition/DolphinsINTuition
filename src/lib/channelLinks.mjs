@@ -5,7 +5,7 @@
 // project's GitHub repository or an unrelated YouTube video is not a
 // channel_click. Keep this list in step with the channels in channelLinks.test.mjs.
 
-export const CHANNELS = ['youtube', 'substack', 'x', 'linkedin', 'tiktok', 'facebook', 'github', 'huggingface']
+export const CHANNELS = ['youtube', 'substack', 'x', 'linkedin', 'tiktok', 'facebook', 'github', 'huggingface', 'bluesky']
 
 const YOUTUBE_VIDEOS = new Set([
   'XLfc0WO4lwc', 'UxFbbo0e14g', 'aBhsVnKqPG0', '-G9k_ldJESU', 'opmuwJZmVz8',
@@ -53,6 +53,7 @@ export function channelForHref(href, base = 'https://dolphinsintuition.com') {
     return null
   }
   if (host === 'github.com') return matches(host, path, '/dolphinsintuition') ? 'github' : null
+  if (host === 'bsky.app') return matches(host, path, '/profile/dolphinsintuition.bsky.social') ? 'bluesky' : null
   if (host === 'huggingface.co') {
     if (matches(host, path, '/dolphinsintuition')) return 'huggingface'
     if (path.toLowerCase().startsWith('/datasets/dolphinteam/')) return 'huggingface'

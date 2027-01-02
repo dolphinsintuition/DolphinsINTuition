@@ -15,6 +15,8 @@ const cases = [
   ['https://www.facebook.com/profile.php?id=886658975007170', 'facebook'],
   ['https://github.com/dolphinsintuition', 'github'],
   ['https://github.com/dolphinsintuition/DolphinsINTuition', 'github'],
+  ['https://bsky.app/profile/dolphinsintuition.bsky.social', 'bluesky'],
+  ['https://www.bsky.app/profile/DolphinsIntuition.bsky.social/', 'bluesky'],
   ['https://huggingface.co/dolphinsintuition', 'huggingface'],
   ['https://huggingface.co/datasets/dolphinteam/OpenWhistle-Classification-Finetuning', 'huggingface'],
   ['/', null],
@@ -22,6 +24,8 @@ const cases = [
   ['https://github.com/someone-else/dolphinsintuition', null],
   ['https://www.youtube.com/watch?v=notOurs123', null],
   ['https://x.com/someoneelse', null],
+  ['https://bsky.app/profile/someoneelse.bsky.social', null],
+  ['https://bsky.app/profile/dolphinsintuition.bsky.social.evil.example', null],
   ['https://huggingface.co/google/dolphin-gemma', null],
   ['mailto:hello@dolphinsintuition.com', null],
 ]

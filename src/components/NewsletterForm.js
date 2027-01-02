@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { readConsent, trackEvent } from '../lib/consent'
+import { trackMetaEvent } from '../lib/metaPixel'
 
 // Newsletter signup (DIC-6599): fetch to our own /api/subscribe (functions/api/subscribe.js), which
 // adds the address to our list in Supabase. The visitor never leaves dolphinsintuition.com.
@@ -105,6 +106,7 @@ export default function NewsletterForm({ className = '' }) {
         <button
           type="submit"
           disabled={!ready || sending}
+          onClick={() => trackMetaEvent('Lead', { method: 'newsletter', form_id: FORM_ID })}
           className="px-6 py-3 bg-teal-bio text-ocean-black font-semibold rounded-lg hover:bg-teal-glow transition-colors font-display whitespace-nowrap"
         >
           Subscribe

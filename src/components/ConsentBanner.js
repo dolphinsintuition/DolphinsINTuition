@@ -85,10 +85,11 @@ export default function ConsentBanner() {
       aria-label="Cookie and analytics choices"
       className="fixed z-[70] inset-x-4 bottom-4 md:inset-x-auto md:right-6 md:bottom-6 md:w-[26rem] rounded-2xl border border-teal-bio/25 bg-[#0b1622]/95 backdrop-blur-md p-5 shadow-2xl text-sm text-white/70"
     >
-      <p className="font-display text-white text-base mb-2">Analytics cookies</p>
+      <p className="font-display text-white text-base mb-2">Analytics and ad measurement</p>
       <p className="leading-relaxed mb-4">
         We use Google Analytics and Microsoft Clarity to understand which pages are useful
-        and where readers get stuck. They set cookies only if you accept. Clarity loads
+        and where readers get stuck, and Meta Pixel to measure and target Facebook and
+        Instagram ads. They set cookies only if you accept. Clarity and Meta Pixel load
         only if you accept; rejecting is free and does not limit the site.{' '}
         <a href="/cookies/" className="text-teal-bio underline underline-offset-2">
           Cookie policy

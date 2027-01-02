@@ -36,6 +36,12 @@ Push to `main` → GitHub Actions → Cloudflare Pages. Both workflows must pass
 Google Analytics 4 with Consent Mode v2: analytics storage is denied until the visitor
 accepts the banner. The tag is not loaded on `*.pages.dev` hostnames.
 
+Meta Pixel is configured once as `NEXT_PUBLIC_META_PIXEL_ID` in `.env.production`. It uses the
+same analytics consent gate as Google Analytics and Microsoft Clarity: its script is loaded only
+after consent, PageView fires on every page and client-side route change, and Lead fires when
+the live newsletter Subscribe control is clicked. Before consent, no request is made to
+`connect.facebook.net` or `facebook.com`.
+
 ## More
 
 - Evaluations: https://dolphinsintuition.com/lab

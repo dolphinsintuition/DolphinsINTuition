@@ -38,7 +38,7 @@ const evaluations = [
     name: 'Signature-whistle benchmark',
     status: 'Run — baselines and replication note',
     detail:
-      'A public benchmark design and baselines on the OpenWhistle dataset. On the balanced 6-class task a frozen wav2vec2 probe with mean+std pooling reaches 85.56% accuracy / 85.52 macro F1, tying the published 85.55 fully fine-tuned best. A paired test on the same 450 test clips finds the difference from mean pooling not distinguishable from zero (accuracy +0.67 pp, paired-bootstrap 95% CI −1.33 to +2.67; exact McNemar p = 0.664), and the mean+std change did not replicate on the unbalanced or detection tasks; mean pooling is the default elsewhere. Labels are signature-whistle types, not independently verified individuals; one dataset, one site.',
+      'A public benchmark design and baselines on the OpenWhistle dataset. The figure of record is 85.11% accuracy / 0.8485 macro F1 for the frozen wav2vec2 probe with mean pooling (768-d, C=0.003, seed 42), on the official balanced six-class session-disjoint split (2,100 train / 450 validation / 450 test clips; test n = 450), measured 2 January 2027 HKT. An earlier measurement on the same split used the mean plus standard deviation (mean+std) pooling setting (1,536-d, C=0.001): 85.56% accuracy / 85.52% macro F1. It is not the figure of record, and no claim is made that it is better. A paired test on the same 450 test clips finds the difference from mean pooling not distinguishable from zero (accuracy +0.67 pp, paired-bootstrap 95% CI −1.33 to +2.67; exact McNemar p = 0.664), and the mean+std change did not replicate on the unbalanced or detection tasks; mean pooling is the default elsewhere. Labels are signature-whistle types, not independently verified individuals; one dataset, one site.',
     link: { href: '/lab/signature-whistle-benchmark/', label: 'Benchmark design' },
     link2: { href: '/lab/signature-whistle-benchmark/baseline/', label: 'Baselines' },
     link3: { href: '/lab/signature-whistle-benchmark/replication/', label: 'Replication note' },
@@ -134,6 +134,14 @@ export default function LabPage() {
             ))}
           </div>
         </Section>
+
+        <p className="text-white/40 text-sm leading-relaxed mb-8">
+          2 January 2027 HKT: the figures on this page were brought into line with the{' '}
+          <Link className="link" href="/lab/signature-whistle-benchmark/">
+            numbers of record
+          </Link>
+          .
+        </p>
 
         <Section title="What a usable benchmark needs">
           <p>

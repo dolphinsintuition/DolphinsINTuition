@@ -2,11 +2,13 @@
 title: "What would it take to interpret dolphin communication?"
 date: "2026-12-28"
 author: "DolphinsIntuition"
-excerpt: "We can now name a signature whistle type at 85.5% accuracy on a public benchmark. That is classification, not interpretation. Here is the difference — and what would have to be true to close it."
+excerpt: "We can now name a signature whistle type at 85.11% accuracy / 0.8485 macro F1 on a public benchmark — mean pooling, official balanced six-class split (2,100 / 450 / 450 clips; test n = 450), measured 2 January 2027 HKT. That is classification, not interpretation. Here is the difference — and what would have to be true to close it."
 tags: ["bioacoustics", "dolphin-communication", "research", "machine-learning"]
 ---
 
-We can now tell a signature-whistle type apart on a public benchmark at **85.5% accuracy**. It is the strongest result we have had. It is also, on its own, not interpretation.
+We can now tell a signature-whistle type apart on a public benchmark at **85.11% accuracy / 0.8485 macro F1**, using the frozen OpenWhistle wav2vec2 probe with mean pooling (768-d, C=0.003, seed 42) on the official balanced six-class session-disjoint split (2,100 train / 450 validation / 450 test clips; test n = 450), measured 2 January 2027 HKT. It is the strongest result we have had. It is also, on its own, not interpretation.
+
+*2 January 2027 HKT: the figures in this post were brought into line with the [numbers of record](/lab/signature-whistle-benchmark/).*
 
 The gap between those two sentences is the subject of this post.
 
@@ -14,15 +16,15 @@ The gap between those two sentences is the subject of this post.
 
 The OpenWhistle dataset contains roughly 180,000 whistles from a pod of five bottlenose dolphins at Dolphin Reef, Eilat, recorded over five years. An expert-labelled subset of 8,354 whistles has 7 signature-whistle types and 3 non-signature types; a balanced six-class benchmark uses 3,000 clips (2,100 train / 450 validation / 450 test).
 
-We took the publicly released OpenWhistle wav2vec2 encoder, froze it, pooled its features, and trained a simple logistic-regression probe. On the official, session-disjoint test splits, our headline balanced result used mean+std pooling; the other two rows are mean-pool baselines, shown for context:
+We took the publicly released OpenWhistle wav2vec2 encoder, froze it, pooled its features, and trained a simple logistic-regression probe. On the official, session-disjoint test splits, the figure of record is **85.11% accuracy / 0.8485 macro F1** for the balanced six-class benchmark, using mean pooling (768-d, C=0.003, seed 42), measured 2 January 2027 HKT. An earlier measurement on the same split used the mean plus standard deviation (mean+std) pooling setting (1,536-d, C=0.001): **85.56% accuracy / 85.52% macro F1**. It is not the figure of record, and no claim is made that it is better. The other two rows are mean-pool baselines, shown for context:
 
-- **85.56% accuracy / 85.52% macro F1** on the balanced six-class benchmark (chance 16.7%; mean-pool baseline: 84.89% / 84.62%). A paired test on the same 450 test clips finds the difference from mean pooling not statistically distinguishable from zero (paired-bootstrap 95% CI −1.33 to +2.67 accuracy points; exact McNemar p = 0.664).
+- **Earlier mean+std measurement — not the figure of record:** 85.56% accuracy / 85.52% macro F1 on the balanced six-class benchmark (chance 16.7%; earlier mean-pool reference: 84.89% / 84.62%). A paired test on the same 450 test clips finds the difference from mean pooling not statistically distinguishable from zero (paired-bootstrap 95% CI −1.33 to +2.67 accuracy points; exact McNemar p = 0.664).
 - 62.48% macro F1 on the ten-class unbalanced benchmark (mean-pool baseline; the mean+std variant scored 62.11%).
 - 80.71% mean average precision on detection: seven whistle types in 0.5-second windows, plus background (mean-pool baseline; mean+std was 82.24% per-label, but 78.32% at shared C=0.1).
 
 The mean+std change did not broadly replicate: see the [null-first replication note](/lab/signature-whistle-benchmark/replication/).
 
-On the balanced benchmark, that is essentially level with the best fully fine-tuned result in the OpenWhistle paper (85.55), using a frozen encoder. We also tried the newer ESP-AVES2 BEATs model — 54.3% macro F1, not competitive — and a contour-matching pilot (AUC 0.920 on 228 matched whistles). The code and numbers are in our [signature-whistle benchmark write-up](/lab/signature-whistle-benchmark/).
+We also tried the newer ESP-AVES2 BEATs model — 54.3% macro F1, not competitive — and a contour-matching pilot (AUC 0.920 on 228 matched whistles). The code and numbers are in our [signature-whistle benchmark write-up](/lab/signature-whistle-benchmark/).
 
 We are pleased with this. But look at what the label means. It is a **signature-whistle type** — not a verified producer, not a message, not a translation. Signature whistles are learned, individually distinctive calls; the literature supports an identity/contact function. A classifier that identifies the type is a first step, not a statement about what the whistle says.
 

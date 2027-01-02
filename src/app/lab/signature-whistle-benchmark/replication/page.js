@@ -3,7 +3,7 @@ import Link from 'next/link'
 export const metadata = {
   title: 'OpenWhistle: a balanced result that did not replicate',
   description:
-    'A frozen OpenWhistle wav2vec2 probe reached 85.56% accuracy / 85.52 macro F1 on the balanced six-class benchmark. The same pooling change did not improve the unbalanced or detection benchmarks. A paired test finds the balanced difference from mean pooling not distinguishable from zero. All three results, limits and method.',
+    'The figure of record is 85.11% accuracy / 0.8485 macro F1 for the frozen OpenWhistle wav2vec2 probe with mean pooling on the official balanced six-class split (2,100 / 450 / 450 clips; test n = 450), measured 2 January 2027 HKT. This replication note covers an earlier mean plus standard deviation (mean+std) pooling setting (1,536-d, C=0.001), 85.56% accuracy / 85.52 macro F1, which is not the figure of record. The same pooling change did not improve the unbalanced or detection benchmarks. A paired test finds the balanced difference from mean pooling not distinguishable from zero. All three results, limits and method.',
   alternates: {
     canonical:
       'https://dolphinsintuition.com/lab/signature-whistle-benchmark/replication/',
@@ -24,7 +24,7 @@ const jsonLd = {
   },
   mainEntityOfPage:
     'https://dolphinsintuition.com/lab/signature-whistle-benchmark/replication/',
-  dateModified: '2027-01-01',
+  dateModified: '2027-01-02',
 }
 
 const rows = [
@@ -68,21 +68,39 @@ export default function OpenWhistleReplicationPage() {
         <h1 className="font-display text-4xl md:text-5xl font-bold leading-tight mb-6">
           A balanced result that did not replicate
         </h1>
-        <p className="text-white/50 leading-relaxed mb-10">
-          On the six-class balanced OpenWhistle benchmark, a frozen dolphin-audio
-          encoder with mean+std pooling reached 85.56% accuracy and 85.52% macro F1.
-          The same pooling change did not improve either of the other two official
-          OpenWhistle benchmarks. We publish the three results together, with the
-          negative ones first. Last reviewed 1 January 2027.
+        <p className="text-white/50 leading-relaxed mb-4">
+          <strong className="text-white/80">Result of record — 2 January 2027 HKT:</strong>{' '}
+          85.11% accuracy / 0.8485 macro F1. The frozen OpenWhistle wav2vec2 probe uses
+          mean pooling (768-d, C=0.003, seed 42) on the official balanced six-class
+          session-disjoint split: 2,100 train / 450 validation / 450 test clips
+          (test n = 450).
+        </p>
+        <p className="text-white/50 leading-relaxed mb-4">
+          On the six-class balanced OpenWhistle benchmark, an earlier measurement of the
+          same frozen encoder with mean plus standard deviation (mean+std) pooling
+          (1,536-d, C=0.001) reached 85.56% accuracy and 85.52% macro F1. It was measured
+          earlier (27–28 December 2026 HKT), is not the figure of record, and no claim is
+          made that it is better. The same pooling change did not improve either of the
+          other two official OpenWhistle benchmarks. We publish the three results
+          together, with the negative ones first. Last reviewed 2 January 2027.
+        </p>
+        <p className="text-white/40 text-sm leading-relaxed mb-10">
+          2 January 2027 HKT: the figures on this page were brought into line with the{' '}
+          <Link className="link" href="/lab/signature-whistle-benchmark/">
+            numbers of record
+          </Link>
+          .
         </p>
 
         <Section title="The short version">
           <ul className="list">
             <li>
-              <strong className="text-white/80">One positive point estimate.</strong>{' '}
-              Balanced six-class task, official session-disjoint split: 85.56% accuracy
-              / 0.8552 macro F1 (95% bootstrap CI 82.2–88.6). The same split with
-              mean-only pooling gave 84.89% / 0.8462. A paired test on the same 450 test
+              <strong className="text-white/80">An earlier positive point estimate —
+              mean plus standard deviation pooling, not the figure of record.</strong>{' '}
+              Balanced six-class task, official session-disjoint split, measured earlier
+              (27–28 December 2026 HKT): 85.56% accuracy / 0.8552 macro F1 (95% bootstrap
+              CI 82.2–88.6). The same split with mean-only pooling gave an earlier
+              reference of 84.89% / 0.8462. A paired test on the same 450 test
               clips (1 January 2027) found the difference not statistically
               distinguishable from zero: accuracy +0.67 points (paired-bootstrap 95% CI
               −1.33 to +2.67), macro F1 +0.90 points (CI −1.15 to +2.99), exact McNemar
@@ -114,8 +132,8 @@ export default function OpenWhistleReplicationPage() {
                   <th className="py-3 pr-3 font-medium">Task</th>
                   <th className="py-3 pr-3 font-medium">Test n</th>
                   <th className="py-3 pr-3 font-medium">Measure</th>
-                  <th className="py-3 pr-3 font-medium">Mean pooling</th>
-                  <th className="py-3 pr-3 font-medium">Mean+std</th>
+                  <th className="py-3 pr-3 font-medium">Mean pooling (earlier reference)</th>
+                  <th className="py-3 pr-3 font-medium">Mean plus standard deviation (earlier; not the figure of record)</th>
                 </tr>
               </thead>
               <tbody className="text-white/55 align-top">
@@ -140,8 +158,7 @@ export default function OpenWhistleReplicationPage() {
               for accuracy and −1.15 to +2.99 for macro F1; exact McNemar p = 0.664
               (12 clips gained, 9 lost). A lower C grid down to 1e-6 was checked on
               validation only; C=0.001 stayed best and the test result reproduced
-              exactly. The result is effectively tied with the paper’s reported best
-              fully fine-tuned number (85.55 macro F1) on this split.
+              exactly.
             </li>
             <li>
               <strong className="text-white/80">Unbalanced:</strong> the paired bootstrap
